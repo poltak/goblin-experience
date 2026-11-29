@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Turn the spotlight upstairs / Chĩa đèn lên tầng trên</title>
+    <style>
+        :root { color-scheme: dark; background: #171412; color: #f8eed8; font-family: monospace; }
+        * { box-sizing: border-box; }
+        main { max-width: 56rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); overflow-wrap: anywhere; }
+        a { color: #ffe079; text-underline-offset: .2em; }
+        p, dd, label { line-height: 1.55; }
+        h1 { font-size: clamp(2rem, 9vw, 5rem); line-height: 1; margin-block: .4em; }
+        h1 span { display: block; font-size: .6em; margin-top: .45em; }
+        .stamp { color: #ffac92; letter-spacing: .05em; }
+        #lamp { width: 1.4rem; height: 1.4rem; vertical-align: middle; accent-color: #ffe079; }
+        label { font-weight: bold; cursor: pointer; }
+        :focus-visible { outline: .2rem dashed #ffe079; outline-offset: .2rem; }
+        .ledger { display: grid; gap: .65rem; margin-block: 1.5rem; }
+        .ledger > div { padding: 1rem; border: .25rem solid #6e625b; }
+        dt { font-weight: bold; text-transform: uppercase; }
+        dd { margin: .65rem 0 0; }
+        .rigged { display: none; }
+        .ledger > .power { background: #ffe079; border-color: #ffe079; color: #171412; }
+        #lamp:not(:checked) ~ .ledger .audit { display: none; }
+        #lamp:not(:checked) ~ .ledger .rigged { display: block; }
+        #lamp:not(:checked) ~ .ledger .power { background: none; border-color: #6e625b; color: inherit; }
+        #lamp:not(:checked) ~ .ledger .person { background: #ffe079; border-color: #ffe079; color: #171412; }
+        .bar { background: #000; color: #fff; padding-inline: .25em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    </style>
+</head>
+<body>
+    <main>
+        <p class="stamp"><s>TRANSPARENCY FOR EVERYONE</s> / <s lang="vi">AI CŨNG PHẢI MINH BẠCH</s></p>
+        <h1>TURN THE SPOTLIGHT UPSTAIRS.<span lang="vi">CHĨA ĐÈN LÊN TẦNG TRÊN.</span></h1>
+        <p>A rehearsal, not a leak. In this made-up ration office, the machine cuts a food share. The office publishes the applicant’s file but conceals the rule. Who should be under the lamp?</p>
+        <p lang="vi">Diễn tập, không phải rò rỉ hồ sơ. Trong trạm chia lương thực giả định này, máy cắt bớt một suất. Trạm công khai hồ sơ người xin nhưng giấu quy tắc xét duyệt. Đèn nên rọi vào ai?</p>
+        <input type="checkbox" id="lamp" checked aria-describedby="lamp-note">
+        <label for="lamp">↗ Point the lamp at the office / <span lang="vi">Chĩa đèn vào trạm</span></label>
+        <p id="lamp-note">Uncheck to see the office’s idea of transparency. This switch changes only the display. / <span lang="vi">Bỏ chọn để xem trạm hiểu “minh bạch” thế nào. Công tắc chỉ đổi phần hiển thị.</span></p>
+        <dl class="ledger">
+            <div class="power">
+                <dt>Decision rule / <span lang="vi">Quy tắc xét duyệt</span></dt>
+                <dd class="audit">Miss two pickup windows → lose one food share. The ration board approved the rule; the clerk can restore the share on appeal. <span lang="vi">Lỡ hai lượt nhận → mất một suất. Ban phân phối duyệt quy tắc; nhân viên có thể trả lại suất khi có khiếu nại.</span></dd>
+                <dd class="rigged"><span class="bar">PROPRIETARY / <span lang="vi">BÍ MẬT NỘI BỘ</span></span></dd>
+            </div>
+            <div class="person">
+                <dt>Applicant’s private file / <span lang="vi">Hồ sơ riêng của người xin</span></dt>
+                <dd class="audit"><span class="bar">NOT THE PUBLIC’S BUSINESS / <span lang="vi">KHÔNG PHẢI CHUYỆN ĐỂ CÔNG KHAI</span></span></dd>
+                <dd class="rigged">[home address] · [work schedule] · [reason for missing pickup]<br><span lang="vi">[địa chỉ nhà] · [lịch làm việc] · [lý do lỡ lượt nhận]</span></dd>
+            </div>
+        </dl>
+        <p><strong>Publish the rule, who approved it, and how to overturn a decision. Don’t publish a life.</strong><br><strong lang="vi">Công khai quy tắc, ai duyệt và cách khiếu nại để đổi quyết định. Đừng công khai đời tư.</strong></p>
+        <p><a href="index.html">← back to the rubble / <span lang="vi">về đống gạch vụn</span></a></p>
+    </main>
+</body>
+</html>
