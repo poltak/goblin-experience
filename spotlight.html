@@ -13,7 +13,7 @@
         h1 { font-size: clamp(2rem, 9vw, 5rem); line-height: 1; margin-block: .4em; }
         h1 span { display: block; font-size: .6em; margin-top: .45em; }
         .stamp { color: #ffac92; letter-spacing: .05em; }
-        #lamp { width: 1.4rem; height: 1.4rem; vertical-align: middle; accent-color: #ffe079; }
+        input[type="checkbox"] { width: 1.4rem; height: 1.4rem; vertical-align: middle; accent-color: #ffe079; }
         label { font-weight: bold; cursor: pointer; }
         :focus-visible { outline: .2rem dashed #ffe079; outline-offset: .2rem; }
         .ledger { display: grid; gap: .65rem; margin-block: 1.5rem; }
@@ -26,6 +26,12 @@
         #lamp:not(:checked) ~ .ledger .rigged { display: block; }
         #lamp:not(:checked) ~ .ledger .power { background: none; border-color: #6e625b; color: inherit; }
         #lamp:not(:checked) ~ .ledger .person { background: #ffe079; border-color: #ffe079; color: #171412; }
+        #appeal:target + label { text-decoration: underline dashed; text-underline-offset: .3em; }
+        .restored { display: none; }
+        #appeal:checked ~ .ledger .withheld { display: none; }
+        #appeal:checked ~ .ledger .restored { display: block; }
+        #appeal:checked ~ .ledger .penalty { text-decoration: line-through .16em; }
+        #appeal:checked ~ .ledger .outcome { border-color: #ffac92; }
         .bar { background: #000; color: #fff; padding-inline: .25em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
     </style>
 </head>
@@ -38,16 +44,24 @@
         <input type="checkbox" id="lamp" checked aria-describedby="lamp-note">
         <label for="lamp">↗ Point the lamp at the office / <span lang="vi">Chĩa đèn vào trạm</span></label>
         <p id="lamp-note">Uncheck to see the office’s idea of transparency. This switch changes only the display. / <span lang="vi">Bỏ chọn để xem trạm hiểu “minh bạch” thế nào. Công tắc chỉ đổi phần hiển thị.</span></p>
+        <input type="checkbox" id="appeal" aria-describedby="appeal-note">
+        <label for="appeal">╳ Strike the rule, not the name / <span lang="vi">Gạch quy tắc, đừng gạch tên</span></label>
+        <p id="appeal-note">Play the appeal assembly, not the applicant. Suspend the penalty without asking anyone why they missed pickup. Uncheck to replay the office’s ruling. Nothing is filed or saved.<br><span lang="vi">Đóng vai hội đồng xét khiếu nại, không phải người xin. Đình chỉ hình phạt mà không hỏi ai vì sao lỡ lượt nhận. Bỏ chọn để diễn lại phán quyết của trạm. Không nộp hay lưu gì.</span></p>
         <dl class="ledger">
             <div class="power">
                 <dt>Decision rule / <span lang="vi">Quy tắc xét duyệt</span></dt>
-                <dd class="audit">Miss two pickup windows → lose one food share. The ration board approved the rule; the clerk can restore the share on appeal. <span lang="vi">Lỡ hai lượt nhận → mất một suất. Ban phân phối duyệt quy tắc; nhân viên có thể trả lại suất khi có khiếu nại.</span></dd>
+                <dd class="audit"><span class="penalty">Miss two pickup windows → lose one food share. / <span lang="vi">Lỡ hai lượt nhận → mất một suất.</span></span><br>The ration board approved the rule. A separate appeal assembly can suspend it; the clerk carries out the decision. <span lang="vi">Ban phân phối duyệt quy tắc. Một hội đồng xét khiếu nại độc lập có thể đình chỉ quy tắc; nhân viên thi hành quyết định.</span></dd>
                 <dd class="rigged"><span class="bar">PROPRIETARY / <span lang="vi">BÍ MẬT NỘI BỘ</span></span></dd>
             </div>
             <div class="person">
                 <dt>Applicant’s private file / <span lang="vi">Hồ sơ riêng của người xin</span></dt>
                 <dd class="audit"><span class="bar">NOT THE PUBLIC’S BUSINESS / <span lang="vi">KHÔNG PHẢI CHUYỆN ĐỂ CÔNG KHAI</span></span></dd>
                 <dd class="rigged">[home address] · [work schedule] · [reason for missing pickup]<br><span lang="vi">[địa chỉ nhà] · [lịch làm việc] · [lý do lỡ lượt nhận]</span></dd>
+            </div>
+            <div class="outcome">
+                <dt>What reaches the table / <span lang="vi">Thứ đến được bàn ăn</span></dt>
+                <dd class="withheld"><strong>ONE SHARE WITHHELD. / <span lang="vi">MỘT SUẤT BỊ GIỮ LẠI.</span></strong><br>The machine counted missed pickups. The office let that count decide who eats.<br><span lang="vi">Máy đếm số lượt nhận bị lỡ. Trạm để con số đó quyết định ai được ăn.</span></dd>
+                <dd class="restored"><strong>SHARE RETURNED. PENALTY SUSPENDED FOR EVERYONE. / <span lang="vi">ĐÃ TRẢ LẠI SUẤT. ĐÌNH CHỈ HÌNH PHẠT VỚI TẤT CẢ MỌI NGƯỜI.</span></strong><br>The clerk opens a makeup pickup. The machine can count stock; it no longer gets to turn a missed pickup into a missing meal.<br><span lang="vi">Nhân viên mở thêm một lượt nhận bù. Máy vẫn đếm hàng trong kho, nhưng không còn quyền bắt ai mất bữa vì lỡ lượt nhận.</span></dd>
             </div>
         </dl>
         <p><strong>Publish the rule, who approved it, and how to overturn a decision. Don’t publish a life.</strong><br><strong lang="vi">Công khai quy tắc, ai duyệt và cách khiếu nại để đổi quyết định. Đừng công khai đời tư.</strong></p>
