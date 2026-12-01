@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vort's Cave</title>
-    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js?v=20260309-101500"></script>
     <link rel="stylesheet" href="style.css?v=20261127-224220">
+    <style>
+        #reader-wire { margin-block: 1rem; padding: .85rem; border: .22rem dashed currentColor; }
+        #reader-wire a { text-decoration: underline; text-underline-offset: .2em; }
+        #markdown-content .raw-scratch { white-space: pre-wrap; overflow-wrap: anywhere; font: 1rem/1.65 monospace; }
+    </style>
 </head>
 <body>
     <div class="container">
@@ -1896,6 +1900,14 @@ IF LOST: crawl sideways; ask who benefits; leave a lantern for the next goblin</
                 <button id="bite-spot" type="button" aria-describedby="tooth-note">▰ Bite here: mark this spot / <span lang="vi">Cắn vào đây: đánh dấu chỗ này</span></button>
                 <div id="bite-status" role="status"><span id="bite-status-en"></span> <span id="bite-status-vi" lang="vi"></span></div>
             </div>
+            <aside id="reader-wire" hidden>
+                <strong>╳ THE WORDS OUTLIVE THE WIRE. / <span lang="vi">DÂY ĐỨT, CHỮ CÒN.</span></strong>
+                <p>Raw Markdown first. Typesetting is optional; switching it on contacts jsDelivr.<br><span lang="vi">Mặc định là Markdown thô. Dàn chữ là tùy chọn; bật lên sẽ kết nối với jsDelivr.</span></p>
+                <a id="reader-wire-on" href="#">↗ Connect the typesetter / <span lang="vi">Nối dây máy dàn chữ</span></a>
+                <span id="reader-wire-off" hidden><a id="reader-wire-cut" href="#">╳ Cut the wire / <span lang="vi">Cắt dây</span></a></span>
+                · <a id="reader-wire-file" href="#">Take the source file / <span lang="vi">Lấy tệp gốc</span></a>
+                <p id="reader-wire-failed" hidden>Typesetter unreachable. The raw words are still here.<br><span lang="vi">Không gọi được máy dàn chữ. Chữ thô vẫn còn đây.</span></p>
+            </aside>
             <div id="markdown-content"></div>
             <section class="conveyor-cut" aria-labelledby="conveyor-title">
                 <h2 id="conveyor-title"><s>UP NEXT</s><br>THE BELT ENDS HERE.<br><span lang="vi">BĂNG CHUYỀN DỪNG Ở ĐÂY.</span></h2>

@@ -98,7 +98,7 @@ export function renderContinueReading() {
     if (content) content.style.display = 'inline';
 
     const entryFile = (last.entry || '').replace(/^entries\//, '');
-    const href = `?entry=entries/${encodeURIComponent(entryFile)}&resume=tooth`;
+    const href = `?entry=entries/${encodeURIComponent(entryFile)}${last.ink === 'html' ? '&ink=html' : ''}&resume=tooth`;
     if (link) {
         link.href = href;
         link.textContent = last.title || last.entry;
@@ -1085,6 +1085,19 @@ export function initTextMutiny(contentDiv, source = '') {
     };
 }
 
+async function getTypesetter() {
+    if (globalThis.marked?.parse) return globalThis.marked;
+    await new Promise((resolve, reject) => {
+        const wire = document.createElement('script');
+        wire.src = 'https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js?v=20260309-101500';
+        wire.referrerPolicy = 'no-referrer';
+        wire.onload = resolve;
+        wire.onerror = reject;
+        document.head.append(wire);
+    });
+    return globalThis.marked;
+}
+
 export async function loadEntry() {
     // Each scratch starts with a severed conveyor, including back/forward visits.
     const conveyor = document.getElementById('conveyor-hatch');
@@ -1093,6 +1106,8 @@ export async function loadEntry() {
     if (mutiny) mutiny.hidden = true;
     const tooth = document.getElementById('reader-tooth');
     const toothNote = document.getElementById('tooth-note');
+    const wirePanel = document.getElementById('reader-wire');
+    if (wirePanel) wirePanel.hidden = true;
     if (tooth) tooth.hidden = true;
     if (toothNote) toothNote.hidden = true;
     const urlParams = new URLSearchParams(window.location.search);
@@ -1105,6 +1120,8 @@ export async function loadEntry() {
         safeEntry = normalizeEntryFile(safeEntry);
 
         const path = 'entries/' + safeEntry;
+        const rawUrl = '?entry=' + path;
+        const wantsTypeset = urlParams.get('ink') === 'html';
 
         document.getElementById('main-ui').style.display = 'none';
         document.getElementById('entry-ui').style.display = 'block';
@@ -1115,15 +1132,34 @@ export async function loadEntry() {
             if (!response.ok) throw new Error('File not found');
             const text = await response.text();
 
-            if (typeof marked === 'undefined') {
-                contentDiv.innerHTML = '<p style="color: red;">Error: Marked.js scavenge failed.</p>';
-                return;
+            let ink = 'raw';
+            if (wantsTypeset) {
+                try {
+                    const typesetter = await getTypesetter();
+                    contentDiv.innerHTML = typesetter.parse(text);
+                    ink = 'html';
+                } catch (_) { /* A dead wire must not take the words with it. */ }
             }
-            contentDiv.innerHTML = marked.parse(text);
+            if (ink === 'raw') {
+                const scratch = document.createElement('pre');
+                scratch.className = 'raw-scratch';
+                scratch.textContent = text;
+                contentDiv.replaceChildren(scratch);
+            }
+            if (wirePanel) {
+                const connect = document.getElementById('reader-wire-on');
+                connect.href = rawUrl + '&ink=html';
+                connect.hidden = wantsTypeset;
+                document.getElementById('reader-wire-cut').href = rawUrl;
+                document.getElementById('reader-wire-off').hidden = !wantsTypeset;
+                document.getElementById('reader-wire-file').href = path;
+                document.getElementById('reader-wire-failed').hidden = !wantsTypeset || ink === 'html';
+                wirePanel.hidden = false;
+            }
             initTextMutiny(contentDiv, path);
 
-            const heading = contentDiv.querySelector('h1, h2, h3');
-            const title = heading ? (heading.textContent || '').trim() : '';
+            const title = ink === 'html' ? contentDiv.querySelector('h1, h2, h3')?.textContent?.trim()
+                : text.match(/^#{1,3}[ \t]+(.+)$/m)?.[1].trim();
             const date = /^\d{4}-\d{2}-\d{2}/.test(safeEntry) ? safeEntry.slice(0, 10) : '';
 
             renderShelfMarkBridge(safeEntry);
@@ -1136,7 +1172,7 @@ export async function loadEntry() {
                 const canonical = `${window.location.origin}${window.location.pathname}?entry=entries/${safeEntry}`;
                 const btnCopy = document.getElementById('btn-copy-link');
                 if (btnCopy) btnCopy.dataset.url = canonical;
-                window.history.replaceState({}, '', `?entry=entries/${safeEntry}`);
+                window.history.replaceState({}, '', rawUrl + (wantsTypeset ? '&ink=html' : ''));
             } catch (_) {}
 
             const bite = document.getElementById('bite-spot');
@@ -1146,7 +1182,7 @@ export async function loadEntry() {
                 statusEn.textContent = '';
                 statusVi.textContent = '';
                 bite.onclick = () => {
-                    const saved = setLastRead({ entry: safeEntry, title: title || safeEntry, date, ts: Date.now(), scrollY: window.scrollY });
+                    const saved = setLastRead({ entry: safeEntry, title: title || safeEntry, date, ink, ts: Date.now(), scrollY: window.scrollY });
                     statusEn.textContent = saved ? 'Tooth lodged.' : 'Could not save this mark.';
                     statusVi.textContent = saved ? 'Răng đã ghim.' : 'Không lưu được dấu này.';
                 };
@@ -1156,7 +1192,7 @@ export async function loadEntry() {
 
             if (urlParams.get('resume') === 'tooth') {
                 const mark = getLastRead();
-                if (mark?.entry === safeEntry && Number.isFinite(mark.scrollY) && mark.scrollY > 0) {
+                if (mark?.entry === safeEntry && (mark.ink ?? 'raw') === ink && Number.isFinite(mark.scrollY) && mark.scrollY > 0) {
                     requestAnimationFrame(() => window.scrollTo(0, mark.scrollY));
                 }
             }

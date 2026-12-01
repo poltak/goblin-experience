@@ -6,24 +6,26 @@ const file = '2026-11-27-a-quiet-shelf-is-not-vacant.md';
 const entry = `?entry=entries/${file}`;
 const key = 'vort_last_read_v1';
 
-test('reading does not punch a time clock; one deliberate bite saves, resumes, and can be removed', async t => {
+for (const ink of ['raw', 'html']) test(`one deliberate bite saves, resumes, and can be removed (${ink})`, async t => {
+    const mode = ink === 'html' ? '&ink=html' : '';
     const nodes = Object.fromEntries(['main-ui', 'entry-ui', 'markdown-content', 'reader-tooth', 'tooth-note', 'bite-spot',
         'bite-status-en', 'bite-status-vi', 'continue-box', 'continue-empty', 'continue-content', 'continue-link',
         'continue-meta', 'btn-forget-last'].map(id => [id, { style: {} }]));
     nodes['markdown-content'].querySelector = () => ({ textContent: 'A Quiet Shelf Is Not Vacant' });
+    nodes['markdown-content'].replaceChildren = () => {};
     const storage = new Map();
     const scrolls = [];
     let denied = false;
     const window = {
-        location: { search: entry }, scrollY: 0,
+        location: { search: entry + mode }, scrollY: 0,
         scrollTo: (x, y) => scrolls.push([x, y]),
         addEventListener: () => assert.fail('Bookmark must not listen to scrolling')
     };
     const environment = {
         window,
-        document: { getElementById: id => nodes[id], querySelectorAll: () => [] },
+        document: { getElementById: id => nodes[id], querySelectorAll: () => [], createElement: () => ({}) },
         marked: { parse: text => text },
-        fetch: async () => ({ ok: true, text: async () => '<h1>Scratch</h1>' }),
+        fetch: async () => ({ ok: true, text: async () => '# A Quiet Shelf Is Not Vacant' }),
         requestAnimationFrame: fn => fn(),
         localStorage: {
             getItem: k => storage.get(k) ?? null,
@@ -53,7 +55,7 @@ test('reading does not punch a time clock; one deliberate bite saves, resumes, a
     assert.equal(storage.get(key), saved);
 
     renderContinueReading();
-    assert.equal(nodes['continue-link'].href, entry + '&resume=tooth');
+    assert.equal(nodes['continue-link'].href, entry + mode + '&resume=tooth');
     window.location.search = '?entry=entries/other.md&resume=tooth';
     await loadEntry();
     assert.deepEqual(scrolls, []);
