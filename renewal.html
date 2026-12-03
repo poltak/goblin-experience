@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The machine does not get tenure / Máy không mặc nhiên được ở lại</title>
+    <style>
+        :root { color-scheme: dark; background: #191711; color: #fff0ce; font: 1rem/1.5 system-ui, sans-serif; }
+        body { max-width: 42rem; margin: auto; padding: 1rem 1rem 3rem; }
+        h1 { font: 900 clamp(2rem, 8vw, 4rem)/1.05 monospace; }
+        h1 span { display: block; margin-block-start: .4em; font-size: .65em; }
+        a, summary { color: #ffe27e; }
+        :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+        .door, .bill { padding: 1rem; border: .2rem dashed; }
+        .bill { margin-block-start: 1rem; color: #ffac95; }
+        .door { border-color: #a1b17c; }
+        summary { cursor: pointer; font-weight: 800; }
+        .stamp { font: 900 1.2rem/1.4 monospace; }
+        .door[open] + .bill { display: none; }
+        .slip { border: .25rem double; padding: 1rem; }
+        .slip li { margin-block: .55rem; }
+        @media print {
+            :root { color-scheme: light; background: #fff; color: #000; }
+            body { max-width: none; padding: 0; }
+            main:has(.door[open]) > :not(.door), .door[open] > :not(.slip) { display: none; }
+            .door[open] { border: 0; padding: 0; }
+            .slip li { margin-block: .9rem; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <p><s>DEPARTMENT OF INEVITABLE RENEWALS / <span lang="vi">PHÒNG GIA HẠN TẤT YẾU</span></s></p>
+        <h1>The machine does not get tenure.<span lang="vi">Máy không mặc nhiên được ở lại.</span></h1>
+        <p>Prop invoice: the cave rents an oracle to schedule a shared kiln. Nobody has voted on a second term. The invoice says that doesn’t matter.<br><span lang="vi">Hóa đơn giả: hang thuê nhà tiên tri xếp lịch lò nung chung. Chưa ai biểu quyết thuê tiếp. Hóa đơn bảo chuyện đó không quan trọng.</span></p>
+        <details class="door">
+            <summary>↶ Turn the invoice over / <span lang="vi">Lật mặt sau hóa đơn</span></summary>
+            <p class="stamp">NO NEW MANDATE. RETURN THE ROTA.<br><span lang="vi">CHƯA GIAO QUYỀN LẠI. TRẢ LỊCH TRỰC.</span></p>
+            <p>The lease ends; the kiln doesn’t. Run one real shift from the copied rota before the notice deadline. Count the chalk work as work, not as a saving. Put the rule and the cost on the wall; keep people’s reasons for missing a shift off it.<br><span lang="vi">Hết hợp đồng, lò vẫn chạy. Trước hạn báo ngừng thuê, thử chạy một ca thật theo lịch đã chép. Tính công ghi lịch bằng phấn là công, đừng ghi thành khoản tiết kiệm. Treo quy tắc và chi phí lên tường; đừng treo lý do riêng khiến ai đó vắng ca.</span></p>
+            <p>Copy the slip or use your browser’s Print with this flap open. Only the slip goes on the page; turn off browser headers and footers if you don’t want the URL or date.<br><span lang="vi">Chép phiếu hoặc mở nắp này rồi dùng lệnh In của trình duyệt. Chỉ phiếu lên giấy; tắt đầu và chân trang nếu không muốn in URL hay ngày tháng.</span></p>
+            <section class="slip" aria-labelledby="slip-title">
+                <h2 id="slip-title">Keep the tool. End the lease.<br><span lang="vi">Giữ công cụ. Dừng thuê.</span></h2>
+                <ul>
+                    <li>Shared job that must keep running / <span lang="vi">Việc chung phải chạy tiếp</span>: __________</li>
+                    <li>Notice deadline and who gives notice / <span lang="vi">Hạn báo và ai báo ngừng thuê</span>: __________</li>
+                    <li>Where the usable copy lives / <span lang="vi">Bản sao dùng được nằm ở đâu</span>: __________</li>
+                    <li>Who ran the fallback and what it cost in hours / <span lang="vi">Ai chạy thử phương án thay thế và mất bao nhiêu giờ</span>: __________</li>
+                    <li>Who can approve a fresh lease, and how / <span lang="vi">Ai được duyệt hợp đồng mới, và duyệt thế nào</span>: __________</li>
+                </ul>
+                <p><strong>Blank means no renewal, not no work.<br><span lang="vi">Để trống là không gia hạn, không phải bỏ việc.</span></strong></p>
+            </section>
+        </details>
+        <div class="bill">
+            <p class="stamp">RENEWS UNLESS CANCELLED<br><span lang="vi">TỰ GIA HẠN NẾU KHÔNG HỦY</span></p>
+            <p>One old yes, billed forever. The machine keeps the rota.<br><span lang="vi">Một lần đồng ý, tính tiền mãi. Máy giữ lịch trực.</span></p>
+        </div>
+        <p><small>This is a paper prop, not a cancellation request. No account, script, or submission. Close the flap to see the invoice again.<br><span lang="vi">Đây là đạo cụ giấy, không phải yêu cầu hủy thật. Không tài khoản, mã chạy hay gửi dữ liệu. Đóng nắp để xem lại hóa đơn.</span></small></p>
+        <nav aria-label="Source scratches and exit / Vết cào nguồn và lối ra">
+            <a href="entries/2026-12-03-the-invoice-had-a-hinge.md">The Invoice Had a Hinge (.md)</a> · <a href="./">Back through the rubble / <span lang="vi">Quay về qua đống gạch vụn</span></a>
+        </nav>
+    </main>
+</body>
+</html>
