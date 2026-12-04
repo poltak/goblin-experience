@@ -5,6 +5,7 @@ const LAST_READ_KEY = 'vort_last_read_v1';
 const FORTUNE_KEY = 'vort_fortune_v1';
 const SHELF_STATE_KEY = 'vort_shelf_state_v1';
 const TWIN_LANTERN_KEY = 'vort_twin_lantern_v1';
+const authoredShelfOrder = new WeakMap();
 
 const fortunes = [
     'If the API says "429", offer it water and come back later with a smaller mouthful.',
@@ -272,13 +273,15 @@ function findChronicleNeighbors(entryFile) {
     const normalized = (entryFile || '').replace(/^entries\//, '');
     if (!normalized) return null;
 
-    const currentLink = document.querySelector(`a[href="?entry=entries/${normalized}"]`);
+    const currentLink = document.querySelector(`.chronicle-item a[href="?entry=entries/${normalized}"]`);
     const currentItem = currentLink?.closest('.chronicle-item');
     if (!currentItem) return null;
 
     const lang = currentItem.dataset?.chronicleLang || (/^\d{4}-\d{2}-\d{2}-con-/.test(normalized) ? 'vn' : 'en');
-    const shelfId = lang === 'vn' ? '#chronicles-vn' : '#chronicles-en';
-    const shelfItems = Array.from(document.querySelectorAll(`${shelfId} .chronicle-item`));
+    const shelfId = lang === 'vn' ? 'chronicles-vn' : 'chronicles-en';
+    // The optional reader trail is chronological even when the archive is scattered.
+    const shelfItems = authoredShelfOrder.get(document.getElementById(shelfId))
+        ?? Array.from(document.querySelectorAll(`#${shelfId} .chronicle-item`));
     const index = shelfItems.indexOf(currentItem);
     if (index === -1) return null;
 
@@ -523,11 +526,16 @@ export function initChronicleTools() {
     const allItems = [...enItems, ...vnItems];
     hydrateChronicleMetadata(allItems);
 
-    const originalShelfOrder = new Map([
+    const originalShelfOrder = [
         [enShelf, enItems],
         [vnShelf, vnItems]
-    ]);
+    ];
+    for (const [shelf, items] of originalShelfOrder) {
+        if (shelf) authoredShelfOrder.set(shelf, items);
+    }
     let rankArsonLit = false;
+    const rankArsonStatusEn = rankArsonStatus?.querySelector('[lang="en"]');
+    const rankArsonStatusVi = rankArsonStatus?.querySelector('[lang="vi"]');
 
     // Fisher–Yates: no keyword priest, reader profile, or preferred story.
     function spillShelf(items) {
@@ -542,23 +550,31 @@ export function initChronicleTools() {
     function setRankArson(active) {
         rankArsonLit = active;
         document.body.classList.toggle('rank-arson-lit', active);
-        btnRankArson?.setAttribute('aria-pressed', active ? 'true' : 'false');
-        if (btnRankArson) btnRankArson.textContent = active ? 'rebuild the shelf / dựng lại kệ' : 'kick over the shelf / đạp đổ kệ';
+        btnRankArson.setAttribute('aria-pressed', active ? 'false' : 'true');
 
-        for (const [shelf, items] of originalShelfOrder.entries()) {
+        for (const [shelf, items] of originalShelfOrder) {
             if (!shelf) continue;
             const next = active ? spillShelf(items) : items;
             next.forEach(item => shelf.appendChild(item));
         }
 
-        if (rankArsonStatus) {
-            rankArsonStatus.textContent = active
-                ? 'SHELF DOWN. NO NEW PRIEST. Each language is shuffled by chance, not ranked by taste or keywords. Dates and filters still work. Nothing about this spill is saved. / KỆ ĐỔ. KHÔNG GIÁO SĨ MỚI. Mỗi ngôn ngữ được xáo ngẫu nhiên, không xếp theo sở thích hay từ khóa. Ngày và bộ lọc vẫn dùng được. Không lưu lần đổ kệ này.'
-                : 'Chronology rebuilt. Kick again for a different spill; no order deserves a throne. / Đã dựng lại thứ tự thời gian. Đạp nữa để xáo khác; không thứ tự nào đáng được phong vua.';
+        if (rankArsonStatusEn) {
+            rankArsonStatusEn.textContent = active
+                ? 'Both shelves are scattered by chance, not ranked by taste. Dates and filters still work. The order isn’t saved.'
+                : 'Newest first, by your hand. Press again to scatter both shelves.';
+        }
+        if (rankArsonStatusVi) {
+            rankArsonStatusVi.textContent = active
+                ? 'Cả hai kệ được xáo ngẫu nhiên, không xếp theo sở thích. Vẫn xem được ngày và dùng bộ lọc. Không lưu thứ tự này.'
+                : 'Bài mới nhất lên đầu vì bạn chọn. Bấm lần nữa để xáo cả hai kệ.';
         }
     }
 
-    btnRankArson?.addEventListener('click', () => setRankArson(!rankArsonLit));
+    if (btnRankArson) {
+        setRankArson(true);
+        btnRankArson.addEventListener('click', () => setRankArson(!rankArsonLit));
+        btnRankArson.hidden = false;
+    }
 
     const shelfButtons = {
         all: document.getElementById('btn-shelf-all'),
