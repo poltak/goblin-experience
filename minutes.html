@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jam the minutes machine / Kẹt máy ghi biên bản</title>
+    <style>
+        :root { color-scheme: dark; background: #1e1815; color: #f2e5c9; font: 1rem/1.55 system-ui, sans-serif; }
+        body { max-width: 44rem; margin: auto; padding: 1rem 1rem 3rem; }
+        h1 { font: 900 clamp(2rem, 8vw, 4.5rem)/1 monospace; }
+        h1 span { display: block; font-size: .68em; margin-top: .4em; }
+        a, label { color: #ffdb7a; }
+        :focus-visible { outline: 3px solid #ffdb7a; outline-offset: 4px; }
+        label { cursor: pointer; font-weight: bold; padding-inline-start: .35rem; }
+        .paper { margin-block: 1rem; padding: 1rem; border-block: .35rem dashed #1e1815; background: #efe0ba; color: #201815; }
+        .paper h2 { margin-block-start: 0; font: 900 1.35rem/1.3 monospace; }
+        .paper blockquote { margin: 1rem 0; border-inline-start: .45rem solid #982e20; padding-inline-start: .8rem; }
+        .clean { display: none; }
+        #clean-minutes:checked ~ .clean { display: block; }
+        #clean-minutes:checked ~ .carbon { display: none; }
+        .hole { padding: .65rem; text-align: center; border: 2px dashed; background: #201815; color: #efe0ba; }
+    </style>
+</head>
+<body>
+    <main>
+        <p><s>OFFICE OF FRICTIONLESS CONSENSUS / <span lang="vi">PHÒNG ĐỒNG THUẬN ÊM RU</span></s></p>
+        <h1>Jam the minutes machine.<span lang="vi">Làm kẹt máy ghi biên bản.</span></h1>
+        <p>A fictional laundry council. The oracle wants to lock the shared washroom whenever its booking list is empty. The vote is on the trial, not on whether the objections may survive it.</p>
+        <p lang="vi">Hội đồng phòng giặt hư cấu. Nhà tiên tri muốn khóa phòng giặt chung mỗi khi danh sách đặt chỗ trống. Hội đồng bỏ phiếu về việc chạy thử, chứ không bỏ phiếu xem lời phản đối có được giữ lại hay không.</p>
+        <input type="checkbox" id="clean-minutes" aria-describedby="minutes-note">
+        <label for="clean-minutes">▨ Let the oracle “tidy” the record / <span lang="vi">Cho nhà tiên tri “dọn đẹp” biên bản</span></label>
+        <section class="paper clean" aria-labelledby="clean-title">
+            <h2 id="clean-title">OFFICIAL COPY / <span lang="vi">BẢN CHÍNH THỨC</span></h2>
+            <p>3–2. Trial approved. Install the lock tonight.<br><span lang="vi">3–2. Đã duyệt chạy thử. Lắp khóa tối nay.</span></p>
+            <p class="hole">CONDITION REMOVED FOR BREVITY<br><span lang="vi">ĐÃ BỎ ĐIỀU KIỆN CHO GỌN</span></p>
+        </section>
+        <section class="paper carbon" aria-labelledby="carbon-title">
+            <h2 id="carbon-title">CARBON COPY · NOT FOR SHREDDING / <span lang="vi">BẢN SAO GIẤY THAN · CẤM XÉ</span></h2>
+            <p>3–2. Trial approved <strong>only after an unbooked visitor can get in without a phone.</strong><br><span lang="vi">3–2. Chỉ được chạy thử <strong>sau khi người không đặt chỗ có thể vào mà không cần điện thoại.</strong></span></p>
+            <blockquote>
+                <p>“An empty list tells you who booked. It can’t tell you who needs to wash.”</p>
+                <p lang="vi">“Danh sách trống chỉ cho biết ai đã đặt chỗ. Nó không cho biết ai cần giặt đồ.”</p>
+            </blockquote>
+            <p>The losing side’s objection became a binding condition, written into the motion before the vote. Nobody has tested the handle from outside. <strong>Don’t install the lock.</strong><br><span lang="vi">Lời phản đối của phe thiểu số đã được ghi vào đề xuất trước khi bỏ phiếu, thành điều kiện bắt buộc. Chưa ai thử mở cửa từ ngoài. <strong>Đừng lắp khóa.</strong></span></p>
+        </section>
+        <p id="minutes-note">Same tally, different permission. Uncheck to get the carbon copy back. This switch sends nothing and changes no decision outside this page.<br><span lang="vi">Cùng số phiếu, khác quyền được làm. Bỏ chọn để lấy lại bản giấy than. Công tắc không gửi gì và không đổi quyết định nào ngoài trang này.</span></p>
+        <p><a href="./">↖ Back through the rubble / <span lang="vi">Quay về qua đống gạch vụn</span></a></p>
+    </main>
+</body>
+</html>
