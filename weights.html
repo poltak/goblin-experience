@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Put the weights on trial / Đem trọng số ra xét xử</title>
+    <style>
+        :root { color-scheme: dark; background: #211719; color: #ffedca; font: 1rem/1.55 system-ui, sans-serif; }
+        main { max-width: 43rem; margin: auto; padding: 1rem 1rem 3rem; }
+        h1 { font: 900 clamp(2rem, 8vw, 4.4rem)/1.05 monospace; margin-block: .5em; }
+        h1 span { display: block; margin-block-start: .45em; font-size: .65em; }
+        a, legend { color: #ffcc78; }
+        fieldset { min-inline-size: 0; margin: 1.5rem 0; padding: .9rem; border: .25rem dashed #ffcc78; }
+        legend { font-weight: bold; }
+        .switchboard { display: grid; grid-template-columns: auto 1fr; align-items: baseline; }
+        label { padding: .55rem .35rem; cursor: pointer; }
+        input { accent-color: #ffcc78; }
+        :focus-visible { outline: 3px solid #ffcc78; outline-offset: 3px; }
+        .receipt { display: none; grid-column: 1 / -1; margin-block-start: .75rem; padding: .8rem; background: #ffedca; color: #211719; border-inline-start: .55rem solid #af3123; }
+        .receipt p { margin: .4rem 0; }
+        .stamp { color: #812417; font: 900 1.1rem/1.3 monospace; }
+
+        #repeat:checked ~ .repeat, #access:checked ~ .access { display: block; }
+    </style>
+</head>
+<body>
+    <main>
+        <p><s>AWARDED BY OBJECTIVE SCORE / <span lang="vi">PHÂN THEO ĐIỂM KHÁCH QUAN</span></s></p>
+        <h1>Put the weights on trial.<span lang="vi">Đem trọng số ra xét xử.</span></h1>
+        <p>Fictional bakehouse. One oven slot left. Two crews need it. The oracle calls the winner inevitable. Put your claw on the rule it picked.</p>
+        <p lang="vi">Lò bánh hư cấu. Còn một lượt dùng lò. Hai nhóm đều cần. Nhà tiên tri bảo kết quả là tất yếu. Đặt móng vuốt lên quy tắc mà nó đã chọn.</p>
+        <ul>
+            <li><strong>Red Aprons / <span lang="vi">Tạp Dề Đỏ</span>:</strong> 4 successful bookings this month. / <span lang="vi">Đã đặt lò thành công 4 lần trong tháng.</span></li>
+            <li><strong>Flour Rats / <span lang="vi">Chuột Bột</span>:</strong> 0 successful bookings this month. / <span lang="vi">Chưa đặt lò thành công lần nào trong tháng.</span></li>
+        </ul>
+        <fieldset>
+            <legend>Which rule gets to bite? / <span lang="vi">Cho quy tắc nào cắn?</span></legend>
+            <p>One weight. Higher score gets the slot. / <span lang="vi">Một trọng số. Bên điểm cao hơn được dùng lò.</span></p>
+            <div class="switchboard">
+                <input type="radio" name="rule" id="repeat" value="1" checked>
+                <label for="repeat">+1 point per past booking / <span lang="vi">+1 điểm cho mỗi lượt đã đặt được</span></label>
+                <input type="radio" name="rule" id="access" value="-1">
+                <label for="access">−1 point per past booking / <span lang="vi">−1 điểm cho mỗi lượt đã đặt được</span></label>
+                <div class="receipt repeat">
+                    <p class="stamp">SLOT → RED APRONS / <span lang="vi">LƯỢT DÙNG LÒ → TẠP DỀ ĐỎ</span></p>
+                    <p>+4 beats 0. Getting the oven yesterday helps you get it tomorrow.</p>
+                    <p lang="vi">+4 thắng 0. Dùng được lò hôm qua thì mai lại dễ được dùng.</p>
+                </div>
+                <div class="receipt access">
+                    <p class="stamp">SLOT → FLOUR RATS / <span lang="vi">LƯỢT DÙNG LÒ → CHUỘT BỘT</span></p>
+                    <p>0 beats −4. Yesterday’s lack of access counts in your favor. That still doesn’t tell us who needs the oven most today.</p>
+                    <p lang="vi">0 thắng −4. Chưa được dùng lò thì được ưu tiên. Nhưng con số đó vẫn không cho biết hôm nay ai cần lò nhất.</p>
+                </div>
+            </div>
+        </fieldset>
+        <p><strong>Same ledger. Different mouths get fed.</strong> Post the rule beside the result, where the people at the oven can argue with it. Neither setting books an oven or sends a vote; this is paper theatre, not a council.</p>
+        <p lang="vi"><strong>Cùng một cuốn sổ. Khác người có bánh ăn.</strong> Dán quy tắc ngay cạnh kết quả, để người đứng bên lò còn cãi được. Không lựa chọn nào đặt lò hay gửi phiếu bầu; đây là sân khấu giấy, không phải hội đồng.</p>
+        <p><a href="./">↖ Back through the rubble / <span lang="vi">Quay về qua đống gạch vụn</span></a></p>
+    </main>
+</body>
+</html>
