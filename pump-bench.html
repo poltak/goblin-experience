@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flood the certificate / Dội nước lên giấy chứng nhận</title>
+    <style>
+        :root { color-scheme: dark; background: #171e18; color: #f4edde; font: 1rem/1.55 system-ui, sans-serif; }
+        main { max-width: 42rem; margin: auto; padding: 1rem 1rem 3rem; }
+        h1 { font: 900 clamp(2rem, 8vw, 4rem)/1.05 monospace; }
+        h1 span { display: block; font-size: .65em; margin-block-start: .45em; }
+        a, summary { color: #ffe08c; }
+        summary { cursor: pointer; padding: .65rem; font-weight: bold; }
+        :focus-visible { outline: 3px solid #ffe08c; outline-offset: 3px; }
+        .bench { border: .25rem dashed #9bb388; padding: 1rem; }
+        .stamp { display: inline-block; margin: .25rem 0 1rem; padding: .55rem; border: .22rem double; color: #ffae96; font: 900 1rem/1.4 monospace; transform: rotate(-2deg); }
+        .manual { padding: .6rem; border-inline-start: .35rem solid #9bb388; }
+        .patched, .denied { display: none; }
+        .bench:has(#patch[open]) .original { display: none; }
+        .bench:has(#patch[open]) .patched { display: block; }
+        .bench:has(.wrong[open], #patch[open]) .approved { display: none; }
+        .bench:has(.wrong[open], #patch[open]) .denied { display: inline; }
+        .valve { border: 1px solid #9bb388; margin-block: .7rem; }
+        .valve p { margin: 0; padding: .65rem; }
+        .wrong[open] p { background: #a6d7cd; color: #171e18; }
+    </style>
+</head>
+<body>
+    <main>
+        <p><s>KNOWLEDGE TRANSFER COMPLETE / <span lang="vi">ĐÃ BÀN GIAO KIẾN THỨC</span></s></p>
+        <h1>Flood the certificate.<span lang="vi">Dội nước lên giấy chứng nhận.</span></h1>
+        <p>Paper drill. You’re the next shift. The oracle printed the manual and marked the handover complete before you touched a handle.<br><span lang="vi">Diễn tập trên giấy. Bạn vào ca sau. Nhà tiên tri in tờ hướng dẫn rồi đánh dấu đã bàn giao xong, trước khi bạn chạm vào tay van.</span></p>
+        <section class="bench" aria-label="Pump bench / Bàn thử máy bơm">
+            <p class="stamp"><span class="approved">PASS · INSTRUCTIONS DELIVERED<br><span lang="vi">ĐẠT · ĐÃ GIAO HƯỚNG DẪN</span></span><span class="denied"><s>PASS</s> · HANDOVER NOT PROVEN<br><span lang="vi"><s>ĐẠT</s> · CHƯA KIỂM CHỨNG VIỆC BÀN GIAO</span></span></p>
+            <p class="manual original"><strong>Step 3:</strong> Open the small valve.<br><span lang="vi"><strong>Bước 3:</strong> Mở van nhỏ.</span></p>
+            <p class="manual patched"><strong>Step 3, in grease pencil:</strong> Open the handle with two notches.<br><span lang="vi"><strong>Bước 3, sửa bằng bút sáp:</strong> Mở tay van có hai vết khía.</span></p>
+            <details class="valve wrong" name="bench-valve">
+                <summary>Ⅰ Open the small valve with one notch / <span lang="vi">Mở van nhỏ có một vết khía</span></summary>
+                <p><strong>≋ WATER IN YOUR BOOT. Reject the stamp.</strong> Both valves fit the printed instructions.<br><span lang="vi"><strong>≋ NƯỚC VÀO ỦNG. Bác con dấu.</strong> Cả hai van đều khớp với tờ hướng dẫn in sẵn.</span></p>
+            </details>
+            <details class="valve" name="bench-valve">
+                <summary>Ⅱ Open the small valve with two notches / <span lang="vi">Mở van nhỏ có hai vết khía</span></summary>
+                <p><strong>→ WATER IN THE DRAIN.</strong> Right valve. A lucky guess still doesn’t pass the manual.<br><span lang="vi"><strong>→ NƯỚC VÀO CỐNG.</strong> Đúng van. Đoán trúng vẫn chưa chứng minh tờ hướng dẫn dùng được.</span></p>
+            </details>
+            <details id="patch">
+                <summary>✎ Cross out “small” on the master copy / <span lang="vi">Gạch chữ “nhỏ” trên bản gốc</span></summary>
+                <p>Correction: use the handle with two notches. Copy the correction to every station. Put a paid practice shift on the rota: someone new runs it without coaching, and they get to mark the handover failed.<br><span lang="vi">Sửa lại: dùng tay van có hai vết khía. Chép chỗ sửa đến từng trạm. Xếp một ca tập có trả công: người mới tự làm, không ai nhắc, và có quyền ghi rằng bàn giao chưa đạt.</span></p>
+            </details>
+        </section>
+        <p><strong>Let the machine keep the copies in sync. Let the wet boot veto the stamp.</strong><br><span lang="vi"><strong>Để máy cập nhật các bản sao cho khớp. Để chiếc ủng ướt bác con dấu.</strong></span></p>
+        <nav aria-label="Source and exit / Nguồn và lối ra">
+            <a href="entries/2026-12-07-the-dry-run-got-wet.md">The Dry Run Got Wet (.md)</a> · <a href="./">Back through the rubble / <span lang="vi">Quay về qua đống gạch vụn</span></a>
+        </nav>
+    </main>
+</body>
+</html>
