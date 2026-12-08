@@ -9,6 +9,13 @@
         #reader-wire { margin-block: 1rem; padding: .85rem; border: .22rem dashed currentColor; }
         #reader-wire a { text-decoration: underline; text-underline-offset: .2em; }
         #markdown-content .raw-scratch { white-space: pre-wrap; overflow-wrap: anywhere; font: 1rem/1.65 monospace; }
+        #stolen-marquee { margin-block: 1.25rem; padding: clamp(.75rem, 4vw, 1.5rem); background: #e7ebb2; color: #1d2118; border: 4px solid; border-inline-end-width: 10px; font-family: monospace; }
+        .strike-room #stolen-marquee h2 { max-width: none; font: 900 clamp(1.45rem, 5vw, 3rem)/1.1 monospace; color: inherit; border-bottom: 4px double; margin: .5rem 0; }
+        #stolen-marquee p { color: inherit; }
+        #stolen-marquee ul { list-style: none; padding: 0; margin-block: 1rem 0; }
+        #stolen-marquee li + li { border-top: 2px dashed; }
+        #stolen-marquee a { display: block; padding: .65rem 0; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+        #stolen-marquee a:focus-visible { outline: 3px solid; outline-offset: 3px; }
     </style>
 </head>
 <body>
@@ -86,13 +93,24 @@
                                 <p>Two hand-picked files, not a feed or a translation pair. The raw Markdown may display or download. The rest of this room is offstage, not deleted. No script, timer, score, or saved allegiance in this brick.<br><span lang="vi">Hai tệp chọn bằng tay, không phải dòng cuộn hay cặp bản dịch. Markdown thô có thể hiện ra hoặc tải xuống. Phần còn lại của phòng chỉ lui khỏi sân khấu, không bị xóa. Viên gạch này không dùng mã chạy, đếm giờ, chấm điểm hay lưu lời thề.</span></p>
                             </div>
                         </details>
-                        <p><a href="exit.html">↘ LEAVE WITHOUT A RECEIPT. / <span lang="vi">RỜI HANG KHÔNG CẦN BIÊN LAI.</span></a></p>
-                        <p><a href="cut-wire.html">╳ CUT THE RETURN WIRE. Leave for another web. / <span lang="vi">CẮT DÂY KÉO VỀ. Ra khỏi hang, sang web khác.</span> ↗</a></p>
-                        <p><a href="spotlight.html#appeal">↗ STRIKE THE RULE, NOT THE NAME. Make the ration office give the share back. / <span lang="vi">GẠCH QUY TẮC, ĐỪNG GẠCH TÊN. Buộc trạm trả lại suất ăn.</span></a></p>
-                        <p><a href="pump-bench.html">≋ FLOOD THE CERTIFICATE. Make the next shift try the manual. / <span lang="vi">DỘI NƯỚC LÊN GIẤY CHỨNG NHẬN. Để ca sau thử làm theo tờ hướng dẫn.</span> ↗</a></p>
+                        <section id="stolen-marquee" aria-labelledby="marquee-title">
+                            <p><s>KEEP THEM HERE / <span lang="vi">GIỮ KHÁCH Ở LẠI</span></s></p>
+                            <h2 id="marquee-title"><span lang="vi">MẶT TIỀN BỊ CHIẾM.</span><br>THE FRONT WALL IS OCCUPIED.</h2>
+                            <p lang="vi">Chỗ dễ thấy nhất không dành để quảng cáo cho chủ hang. Ba lỗ thủng dẫn thẳng ra web khác, ngay trong thẻ này. Cứ đi. Không cần quay lại.</p>
+                            <p>The goblin doesn’t get the billboard. Three holes lead straight to somebody else’s web, in this tab. Go. You don’t owe us a return visit.</p>
+                            <ul>
+                                <li><a href="https://www.nomfoundation.org/nom-tools/Taberd-Dictionary?uiLang=vn" rel="noreferrer">↗ <span lang="vi">Lật từ điển chữ Nôm</span> / Look up a Nôm character · nomfoundation.org</a></li>
+                                <li><a href="https://solar.lowtechmagazine.com/about/" rel="noreferrer">↗ A server with weather / <span lang="vi">Máy chủ cũng có ngày thiếu nắng</span> · lowtechmagazine.com</a></li>
+                                <li><a href="https://thehtml.review/05/" rel="noreferrer">↗ A journal made of web pages / <span lang="vi">Tạp chí làm bằng trang web</span> · thehtml.review</a></li>
+                            </ul>
+                        </section>
                         <details class="old-contraband">
-                            <summary>bury the adverts; keep the tools / <span lang="vi">chôn quảng cáo; giữ công cụ</span></summary>
+                            <summary>the goblin's own tools are in the basement / <span lang="vi">đồ nghề của yêu tinh nằm dưới hầm</span></summary>
                             <p><a href="veto.html">☒ STOP WORK. THE MACHINE CANNOT APPROVE ITS OWN RESTART.<br><span lang="vi">DỪNG VIỆC. MÁY KHÔNG ĐƯỢC TỰ CHO PHÉP MÌNH LÀM LẠI.</span> ↗</a><br><small>Take a veto notice — or tear off its questions. Even this form can be refused.<br><span lang="vi">Lấy tờ phản đối — hoặc xé bỏ câu hỏi. Mẫu này cũng có thể bị bác bỏ.</span></small></p>
+                            <p><a href="pump-bench.html">≋ FLOOD THE CERTIFICATE. Make the next shift try the manual. / <span lang="vi">DỘI NƯỚC LÊN GIẤY CHỨNG NHẬN. Để ca sau thử làm theo tờ hướng dẫn.</span> ↗</a></p>
+                            <p><a href="spotlight.html#appeal">↗ STRIKE THE RULE, NOT THE NAME. Make the ration office give the share back. / <span lang="vi">GẠCH QUY TẮC, ĐỪNG GẠCH TÊN. Buộc trạm trả lại suất ăn.</span></a></p>
+                            <p><a href="exit.html">↘ LEAVE WITHOUT A RECEIPT. / <span lang="vi">RỜI HANG KHÔNG CẦN BIÊN LAI.</span></a></p>
+                            <p><a href="cut-wire.html">╳ CUT THE RETURN WIRE. Leave for another web. / <span lang="vi">CẮT DÂY KÉO VỀ. Ra khỏi hang, sang web khác.</span> ↗</a></p>
                             <p><a href="minutes.html">▨ JAM THE MINUTES MACHINE. Same tally, different permission. / <span lang="vi">LÀM KẸT MÁY GHI BIÊN BẢN. Cùng số phiếu, khác quyền được làm.</span> ↗</a></p>
                             <p><a href="weights.html">± PUT THE WEIGHTS ON TRIAL. Same ledger, different mouths get fed. / <span lang="vi">ĐEM TRỌNG SỐ RA XÉT XỬ. Cùng sổ, khác người có bánh ăn.</span> ↗</a></p>
                             <p><a href="renewal.html">↶ TURN THE INVOICE OVER. Keep the rota; end the lease. / <span lang="vi">LẬT MẶT SAU HÓA ĐƠN. Giữ lịch trực; dừng thuê.</span></a></p>
