@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The eraser can’t move a ladder / Cục tẩy không kéo được cái thang</title>
+    <style>
+        :root { color-scheme: dark; background: #191811; color: #f4edda; font: 1rem/1.55 system-ui, sans-serif; }
+        main { max-width: 43rem; margin: auto; padding: 1rem 1rem 3rem; }
+        h1 { font: 900 clamp(2rem, 8vw, 4rem)/1.05 monospace; }
+        h1 span { display: block; font-size: .63em; margin-block-start: .45em; }
+        a, summary { color: #ffe090; }
+        :focus-visible { outline: 3px solid #ffe090; outline-offset: 3px; }
+        .ledger { border: .28rem dashed #9ebfa3; padding: 1rem; }
+        .ledger dt { font: bold 1rem/1.4 monospace; border-top: 1px solid #9ebfa3; padding-top: .6rem; }
+        .ledger dd { margin: .4rem 0 1rem; }
+        summary { cursor: pointer; font-weight: bold; padding-block: .55rem; }
+        .carbon { border-inline-start: .3rem solid #ff9f82; padding-inline-start: .8rem; margin-block: .7rem; }
+        .ledger:has(#correction[open]) .claim { text-decoration: line-through .16em #ff9f82; }
+        .ledger:has(#correction[open]) .booking { color: #ffb099; }
+        .ledger:has(#correction[open] #recall[open]) .booking { text-decoration: line-through; }
+        .blot { background: #f4edda; color: #191811; padding-inline: .25em; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <main>
+        <p><s>EDIT MADE SUCCESSFULLY / <span lang="vi">ĐÃ SỬA THÀNH CÔNG</span></s></p>
+        <h1>The eraser can’t move a ladder.<span lang="vi">Cục tẩy không kéo được cái thang.</span></h1>
+        <p>A paper drill from a made-up cave. The clerk marked the roof fixed. The bucket is still catching water. Follow the bad line to the job it moved.<br><span lang="vi">Diễn tập trên giấy trong một cái hang tưởng tượng. Người giữ sổ ghi mái đã sửa xong. Cái thau vẫn hứng nước. Lần theo dòng ghi sai xem nó đã làm đổi việc gì.</span></p>
+        <section class="ledger" aria-label="Common ledger and its carbon copy / Sổ chung và bản sao giấy than">
+            <dl>
+                <dt>ROOF · MASTER COPY / <span lang="vi">MÁI · BẢN GỐC</span></dt>
+                <dd class="claim">Roof fixed. Release the long ladder.<br><span lang="vi">Đã sửa mái. Trả thang dài về kho.</span></dd>
+                <dt>LADDER · MORNING ROTA / <span lang="vi">THANG · LỊCH CA SÁNG</span></dt>
+                <dd class="booking">Booked by the well crew on the strength of the roof entry.<br><span lang="vi">Tổ sửa giếng đã đặt thang vì sổ ghi mái đã sửa xong.</span></dd>
+            </dl>
+            <details id="correction">
+                <summary>✎ Strike “roof fixed” / <span lang="vi">Gạch dòng “đã sửa mái”</span></summary>
+                <div class="carbon">
+                    <p><strong>Correction on the master:</strong> Tiles delivered; roof still leaks. The old claim stays legible. This line alone does not cancel the well crew’s booking.<br><span lang="vi"><strong>Đính chính trên bản gốc:</strong> Đã chở ngói tới; mái vẫn dột. Dòng sai vẫn đọc được. Chỉ sửa dòng này thì chưa hủy lịch mượn thang của tổ sửa giếng.</span></p>
+                    <details id="recall">
+                        <summary>↳ Carry the correction to the rota / <span lang="vi">Mang dòng đính chính sang lịch trực</span></summary>
+                        <p><strong>Notice copied to both crews:</strong> The old booking is suspended, not silently reassigned. Set a new time together before either crew takes the ladder.<br><span lang="vi"><strong>Đã chép thông báo cho cả hai tổ:</strong> Tạm dừng lịch cũ, không âm thầm giao thang cho tổ khác. Hai tổ hẹn lại giờ trước khi bên nào lấy thang.</span></p>
+                        <p>Public copy: leak location → roof above the sleeping ledge. Sleeper’s name → <span class="blot">WITHHELD</span>. The crews need to find the leak, not the sleeper.<br><span lang="vi">Bản công khai: chỗ dột → mái trên gờ đá dùng để ngủ. Tên người ngủ → <span class="blot">KHÔNG GHI</span>. Hai tổ cần tìm chỗ dột, không cần tìm người ngủ.</span></p>
+                    </details>
+                </div>
+            </details>
+        </section>
+        <p><strong>Let the machine trace what the error moved. Don’t give it the ladder or a list of sleepers.</strong><br><span lang="vi"><strong>Để máy lần ra những việc đã đổi vì dòng ghi sai. Đừng giao cho nó cái thang hay danh sách người ngủ.</strong></span></p>
+        <nav aria-label="Source and exit / Nguồn và lối ra">
+            <a href="entries/2026-12-09-cuc-tay-buoc-day.md" lang="vi">Cục Tẩy Buộc Dây (.md)</a> · <a href="./">Back through the rubble / <span lang="vi">Quay về qua đống gạch vụn</span></a>
+        </nav>
+    </main>
+</body>
+</html>
