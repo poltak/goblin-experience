@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Make the cave show its fingerprints / Bắt cái hang lộ dấu tay</title>
+    <style>
+        :root { color-scheme: dark; background: #181414; color: #fff0db; font: 1rem/1.55 system-ui, sans-serif; }
+        main { max-width: 42rem; margin: auto; padding: 1rem 1rem 3rem; }
+        h1 { font: 900 clamp(2rem, 9vw, 4.5rem)/1 monospace; }
+        h1 span { display: block; font-size: .6em; margin-block-start: .5em; }
+        a, summary { color: #ffdb8d; }
+        :focus-visible { outline: .2rem solid #ffdb8d; outline-offset: .2rem; }
+        .stamp { color: #ff997f; font: bold 1rem monospace; border-block: .2rem dashed; padding-block: .6rem; }
+        #prints { padding: 0; list-style: none; }
+        #prints li { border-inline-start: .35rem solid #ff997f; background: #2c2323; margin-block: .65rem; padding: .65rem 1rem; }
+        code { display: block; overflow-wrap: anywhere; }
+        button { font: inherit; color: #181414; background: #ffdb8d; border: 0; padding: .45rem .65rem; margin-block-start: .4rem; cursor: pointer; overflow-wrap: anywhere; }
+        [role=status] { border-block-end: 1px dashed; }
+    </style>
+</head>
+<body>
+    <main>
+        <p class="stamp"><s>THE CAVE HAS A RIGHT TO REMEMBER / <span lang="vi">HANG CÓ QUYỀN GHI NHỚ</span></s></p>
+        <h1>Make the cave show its fingerprints.<span lang="vi">Bắt cái hang lộ dấu tay.</span></h1>
+        <p>Turn the lamp on the host. This sheet names the cave’s local storage keys actually present in this browser. It shows no saved contents and sends nothing.<br><span lang="vi">Rọi đèn ngược vào chủ hang. Tờ này liệt kê những khóa lưu trữ cục bộ của hang đang có trong trình duyệt này. Không hiện nội dung đã lưu, không gửi gì đi.</span></p>
+        <p>Export your backpack from the front page first if you want to keep it. Close other cave tabs before wiping: they can write marks back. This is not an eraser for browser history, server logs, or other sites.<br><span lang="vi">Muốn giữ ba lô thì xuất nó từ trang chủ trước. Đóng các thẻ hang khác trước khi xóa: chúng có thể ghi lại dấu. Tờ này không xóa lịch sử duyệt web, nhật ký máy chủ hay dữ liệu trang khác.</span></p>
+        <p id="verdict" role="status" tabindex="-1">Inspection needs JavaScript and browser storage access. / <span lang="vi">Cần JavaScript và quyền truy cập bộ nhớ trình duyệt mới kiểm tra được.</span></p>
+        <ul id="prints" aria-label="Cave storage keys found / Khóa lưu trữ của hang tìm thấy"></ul>
+        <p><strong>Common law: a tool may keep a scrap for you. It doesn’t get to keep it from you.</strong><br><strong lang="vi">Luật chung: công cụ có thể giữ hộ bạn một mẩu giấy. Nó không được giấu mẩu giấy ấy với bạn.</strong></p>
+        <p><a href="./">Back through the rubble / <span lang="vi">Quay về qua đống gạch vụn</span></a></p>
+    </main>
+    <script type="module" src="./js/fingerprints.js?v=20261210-224132"></script>
+</body>
+</html>
