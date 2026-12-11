@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Steal back half an hour / Giành lại nửa giờ</title>
+    <style>
+        :root { color-scheme: dark; background: #161512; color: #f9ecd1; font: 1rem/1.55 system-ui, sans-serif; }
+        main { max-width: 44rem; margin: auto; padding: 1rem 1rem 3rem; }
+        h1 { font: 900 clamp(2rem, 8vw, 4.5rem)/1.05 monospace; }
+        h1 span { display: block; font-size: .65em; margin-block-start: .5em; }
+        a, .stencil { color: #ffd274; }
+        :focus-visible { outline: .2rem dashed #ffd274; outline-offset: .2rem; }
+        input { accent-color: #ffd274; inline-size: 1.3rem; block-size: 1.3rem; vertical-align: middle; }
+        label { cursor: pointer; font-weight: 800; }
+        .slot { border: .25rem solid; padding: 1rem; margin-block: 1rem; }
+        .slot h2 { font: 900 1.25rem/1.25 monospace; margin: 0; }
+        .seized { background: #ff9879; color: #241712; }
+        .returned { border-style: dashed; }
+        .blank { min-block-size: 9rem; border-block: 1px dashed; margin-block: 1rem; }
+        .returned, #unassign:checked ~ .seized { display: none; }
+        #unassign:checked ~ .returned { display: block; }
+        #unassign:checked ~ .rule .clause { text-decoration: line-through .18em; }
+    </style>
+</head>
+<body>
+    <main>
+        <p class="stencil">SHIFT BOARD · RULE 04 / <span lang="vi">BẢNG CA · QUY TẮC 04</span></p>
+        <h1>Steal back half an hour.<span lang="vi">Giành lại nửa giờ.</span></h1>
+        <p>The crew put a drain in the wash trough. A potato shift now takes half an hour less. The clock had another job waiting before anyone could sit down.</p>
+        <p lang="vi">Tổ rửa rau đục lỗ thoát nước dưới đáy máng. Ca rửa khoai bớt được nửa giờ. Chưa ai kịp ngồi xuống thì đồng hồ đã nhét việc khác vào.</p>
+        <input type="checkbox" id="unassign" aria-describedby="rehearsal">
+        <label for="unassign">✂ Strike the automatic transfer / <span lang="vi">Gạch lệnh tự động chuyển ca</span></label>
+        <p id="rehearsal">A fictional shift board. Uncheck to replay the old rule. No script, real rota, or vote.<br><span lang="vi">Bảng ca hư cấu. Bỏ chọn để diễn lại quy tắc cũ. Không mã chạy, lịch trực thật hay phiếu bầu.</span></p>
+        <p class="rule"><strong>Rule 04 / <span lang="vi">Quy tắc 04</span>:</strong> <span class="clause">When washing ends early, assign the remaining time to the woodpile. / <span lang="vi">Rửa xong sớm thì tự động chuyển giờ còn lại sang việc khuân củi.</span></span></p>
+        <section class="slot seized" aria-labelledby="seized-title">
+            <h2 id="seized-title">30 MIN → HAUL WOOD / <span lang="vi">30 PHÚT → KHUÂN CỦI</span></h2>
+            <p>Reassigned before the crew was asked. / <span lang="vi">Đã chuyển việc mà chưa hỏi tổ rửa.</span></p>
+        </section>
+        <section class="slot returned" aria-labelledby="returned-title">
+            <h2 id="returned-title">30 MIN → UNALLOCATED / <span lang="vi">30 PHÚT → KHÔNG XẾP VIỆC</span></h2>
+            <div class="blank" aria-hidden="true"></div>
+            <p>Back with the wash crew. If the woodpile still needs hands, ask the crew; don’t give the clock permission to take them.<br><span lang="vi">Trả lại cho tổ rửa. Nếu còn thiếu người khuân củi thì hỏi tổ, đừng cho đồng hồ quyền tự điều người.</span></p>
+        </section>
+        <p><strong>Keep the saving on the books. Take the clock’s hand off it.</strong><br><strong lang="vi">Cứ ghi phần giờ tiết kiệm được. Đừng để đồng hồ thò tay lấy mất.</strong></p>
+        <p><a lang="vi" href="./?entry=entries/2026-12-11-nua-gio-con-dinh-bun.md">↳ Đọc Nửa Giờ Còn Dính Bùn</a><br><a href="./">↖ Back through the rubble / <span lang="vi">Quay về qua đống gạch vụn</span></a></p>
+    </main>
+</body>
+</html>
