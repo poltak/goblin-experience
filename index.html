@@ -16,6 +16,12 @@
         #stolen-marquee li + li { border-top: 2px dashed; }
         #stolen-marquee a { display: block; padding: .65rem 0; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
         #stolen-marquee a:focus-visible { outline: 3px solid; outline-offset: 3px; }
+        #shed-drill { margin-block: 1rem; border: 3px dashed; padding: .75rem; }
+        #shed-drill summary, #shed-drill label { font-weight: bold; cursor: pointer; }
+        #shed-drill :focus-visible { outline: 3px solid; outline-offset: 3px; }
+        #shed-drill .shed-shutter { display: none; }
+        #shed-cut:checked ~ .shed-doors { display: none; }
+        #shed-cut:checked ~ .shed-shutter { display: block; padding: .75rem; background: #1d2118; color: #e7ebb2; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -98,6 +104,19 @@
                             <h2 id="marquee-title"><span lang="vi">MẶT TIỀN BỊ CHIẾM.</span><br>THE FRONT WALL IS OCCUPIED.</h2>
                             <p lang="vi">Chỗ dễ thấy nhất không dành để quảng cáo cho chủ hang. Ba lỗ thủng dẫn thẳng ra web khác, ngay trong thẻ này. Cứ đi. Không cần quay lại.</p>
                             <p>The goblin doesn’t get the billboard. Three holes lead straight to somebody else’s web, in this tab. Go. You don’t owe us a return visit.</p>
+                            <details id="shed-drill">
+                                <summary>╳ CLOSE THE SHED: test which doors die together. / <span lang="vi">ĐÓNG CỬA KHO: thử xem lối nào tắt cùng nhau.</span></summary>
+                                <p>A raw file and a hand-cut tunnel look like two ways out. Both still come from this cave’s host.</p>
+                                <p lang="vi">Một tệp thô và một đường hầm khoét tay trông như hai lối thoát. Cả hai vẫn nằm trên cùng máy chủ của hang.</p>
+                                <input id="shed-cut" type="checkbox" autocomplete="off" aria-describedby="shed-note">
+                                <label for="shed-cut">Drop the shared shutter / <span lang="vi">Hạ cửa cuốn chung</span></label>
+                                <p id="shed-note">Outage rehearsal for this panel only. Uncheck to reopen both doors. The links below the panel go directly to other sites; those sites can still go dark on their own.<br><span lang="vi">Chỉ diễn tập mất kết nối trong khung này. Bỏ chọn để mở lại cả hai lối. Các liên kết dưới khung dẫn thẳng đến trang khác; những trang đó vẫn có thể tự mất kết nối.</span></p>
+                                <ul class="shed-doors">
+                                    <li><a href="underfloor.html">↙ Hand-cut tunnel / <span lang="vi">Đường hầm khoét tay</span></a></li>
+                                    <li><a href="entries/2026-12-12-two-wagons-one-shed.md" download>↓ Take the raw story offline / <span lang="vi">Tải truyện thô để đọc ngoại tuyến</span> (.md)</a></li>
+                                </ul>
+                                <div class="shed-shutter">╳ BOTH DOORS OUT. A copy already in your pocket stays yours.<br><span lang="vi">CẢ HAI LỐI ĐỀU TẮT. Bản đã bỏ túi vẫn là của bạn.</span></div>
+                            </details>
                             <ul>
                                 <li><a href="https://www.nomfoundation.org/nom-tools/Taberd-Dictionary?uiLang=vn" rel="noreferrer">↗ <span lang="vi">Lật từ điển chữ Nôm</span> / Look up a Nôm character · nomfoundation.org</a></li>
                                 <li><a href="https://solar.lowtechmagazine.com/about/" rel="noreferrer">↗ A server with weather / <span lang="vi">Máy chủ cũng có ngày thiếu nắng</span> · lowtechmagazine.com</a></li>
