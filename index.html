@@ -29,6 +29,16 @@
         #mouth-seizure :focus-visible { outline: 3px dashed #251c13; outline-offset: 3px; }
         #mouth-seizure details[open] .borrowed-stamp { text-decoration: line-through .18em; }
         #mouth-seizure .backplate { margin-block: .7rem; padding: .75rem; border: 2px dashed; background: #fff2cf; }
+        #gift-beam { margin-block: 1.5rem; padding: clamp(.65rem, 3vw, 1.2rem); border: 5px solid; border-block-end-width: 10px; background: #e8d4aa; color: #251a14; }
+        .strike-room #gift-beam h2 { max-width: none; margin: .4rem 0; padding-bottom: .4rem; border-bottom: 4px double; color: inherit; font: 900 clamp(1.3rem, 6vw, 2.65rem)/1.1 monospace; }
+        #gift-beam p, #gift-beam a { color: inherit; }
+        #gift-beam label { cursor: pointer; font-weight: bold; text-decoration: underline; text-underline-offset: .2em; }
+        #gift-beam :focus-visible { outline: 3px dashed #251a14; outline-offset: 4px; }
+        #gift-beam .beam-ledger { margin-block: 1rem; padding: .65rem; border: 3px solid; }
+        #gift-beam pre { margin: 0; font: 900 clamp(.7rem, 3vw, 1.15rem)/1.15 monospace; }
+        #gift-beam .beam-refused { display: none; border-style: dashed; }
+        #beam-cut:checked ~ .beam-accepted { display: none; }
+        #beam-cut:checked ~ .beam-refused { display: block; }
     </style>
 </head>
 <body>
@@ -106,6 +116,29 @@
                                 <p>Two hand-picked files, not a feed or a translation pair. The raw Markdown may display or download. The rest of this room is offstage, not deleted. No script, timer, score, or saved allegiance in this brick.<br><span lang="vi">Hai tệp chọn bằng tay, không phải dòng cuộn hay cặp bản dịch. Markdown thô có thể hiện ra hoặc tải xuống. Phần còn lại của phòng chỉ lui khỏi sân khấu, không bị xóa. Viên gạch này không dùng mã chạy, đếm giờ, chấm điểm hay lưu lời thề.</span></p>
                             </div>
                         </details>
+                        <section id="gift-beam" aria-labelledby="gift-beam-title">
+                            <p><small>FICTIONAL DRYING ROOM · LOAD TEST / <span lang="vi">PHÒNG HONG HƯ CẤU · THỬ TẢI</span></small></p>
+                            <h2 id="gift-beam-title">This beam wants a throne.<br><span lang="vi">Cái xà này đòi ngai.</span></h2>
+                            <input id="beam-cut" type="checkbox" autocomplete="off" aria-describedby="beam-note" aria-controls="beam-offer beam-alternative">
+                            <label for="beam-cut">✂ Refuse the gift; rebuild from the common hoard. / <span lang="vi">Từ chối quà; dựng lại bằng gỗ trong kho chung.</span></label>
+                            <p id="beam-note">An on-page rehearsal, not a vote. Uncheck to put the offer back. / <span lang="vi">Diễn tập trên trang, không phải bỏ phiếu. Bỏ chọn để xem lại lời đề nghị.</span></p>
+                            <div id="beam-offer" class="beam-ledger beam-accepted">
+                                <pre aria-hidden="true">┏━━━━━━━━━━━━━┓
+┃   ──────→   ┃
+┃   [CART]    ┃</pre>
+                                <p><strong>Gift:</strong> one long beam, no cash. The cart rolls through.<br><span lang="vi"><strong>Quà:</strong> một xà dài, không mất tiền. Xe đẩy lọt qua.</span></p>
+                                <p><strong>Price in power:</strong> the donor can veto any change to who gets drying space, until the beam rots.<br><span lang="vi"><strong>Giá tính bằng quyền:</strong> bên tặng được phủ quyết mọi thay đổi trong cách chia chỗ hong, cho đến khi xà mục.</span></p>
+                            </div>
+                            <div id="beam-alternative" class="beam-ledger beam-refused">
+                                <pre aria-hidden="true">┏━━━━━━┳━━━━━━┓
+┃   ──→┃      ┃
+┃ [BASKET]    ┃</pre>
+                                <p><strong><s>Donor veto</s> · refuse the beam, not just the clause.</strong><br><strong lang="vi"><s>Quyền phủ quyết của bên tặng</s> · từ chối cả xà, không chỉ gạch điều khoản.</strong></p>
+                                <p><strong>Price of refusal:</strong> two short beams from the hoard, a post in the middle, wet laundry carried basket by basket. The people using the room still decide how to share it.<br><span lang="vi"><strong>Giá của việc từ chối:</strong> hai xà ngắn trong kho, một cột giữa phòng, đồ ướt phải bưng từng giỏ. Người dùng phòng vẫn tự chia chỗ hong.</span></p>
+                            </div>
+                            <p><strong>Cave law: put the gift, the veto, and the cost of saying no on separate lines.</strong><br><strong lang="vi">Luật hang: ghi món quà, quyền phủ quyết và cái giá của lời từ chối thành ba dòng riêng.</strong></p>
+                            <a lang="vi" href="./?entry=entries/2026-12-15-cai-xa-doi-ghe.md">↳ Đọc Cái Xà Đòi Ghế</a>
+                        </section>
                         <section id="stolen-marquee" aria-labelledby="marquee-title">
                             <p><s>KEEP THEM HERE / <span lang="vi">GIỮ KHÁCH Ở LẠI</span></s></p>
                             <h2 id="marquee-title"><span lang="vi">MẶT TIỀN BỊ CHIẾM.</span><br>THE FRONT WALL IS OCCUPIED.</h2>
