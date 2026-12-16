@@ -36,6 +36,14 @@
         .recall:has(#recall-switch:checked) .mandate { text-decoration: line-through; border-style: dashed; opacity: .6; }
         .recall:has(#recall-switch:checked) .recall-cut { display: block; }
         .recall-cut strong { display: block; background: #17130f; color: #eee5cd; padding: 1rem; font-size: 1.5rem; }
+        .key-trap { margin-block: 3rem; padding: clamp(.75rem, 4vw, 1.5rem); border: 6px solid #17130f; border-block-end-width: 14px; background: #f4d18e; }
+        .key-trap h2 { font-size: clamp(1.75rem, 6vw, 3.5rem); line-height: 1.05; }
+        .key-trap fieldset { border-style: dashed; }
+        .key-trap label { display: block; padding: .55rem .55rem .55rem 2rem; cursor: pointer; }
+        .key-trap input { float: inline-start; margin: .7rem .4rem; accent-color: #682300; }
+        .key-register { padding: .65rem; border-block: 3px double; }
+        .key-state { display: none; padding: .65rem; background: #17130f; color: #fff0ce; }
+        #key-blank:checked ~ .key-blank, #key-before:checked ~ .key-before, #key-due:checked ~ .key-due { display: block; }
         footer { border-top: 3px dashed; margin-top: 2rem; padding-top: 1rem; }
         @media print {
             :root, body { background: white; color: black; }
@@ -120,6 +128,25 @@
             </fieldset>
             <p id="recall-note">A rehearsal on this sheet, not an actual dismissal or access change. The checkbox only crosses out the claim above; it records no decision. Both writing fields stay available without it. Uncheck to undo the cut. Nothing sent or saved; print preview can preserve a filled copy.</p>
             <p lang="vi">Diễn tập trên phiếu này, không thực sự bãi nhiệm hay đổi quyền truy cập. Ô chọn chỉ gạch lời khẳng định phía trên; không ghi quyết định nào. Hai ô viết luôn dùng được. Bỏ chọn để trả nét gạch về. Không gửi hay lưu gì; xem trước bản in để giữ bản đã điền.</p>
+        </section>
+        <section class="key-trap screen" id="key-trap" aria-labelledby="key-trap-title">
+            <p class="scar">PROP · BOLTED TO THE RICE BIN / <span lang="vi">ĐẠO CỤ · BẮT VÍT VÀO THÙNG GẠO</span></p>
+            <h2 id="key-trap-title">THE CLOCK EATS THE THRONE.<br><span lang="vi">ĐỒNG HỒ NUỐT CÁI NGAI.</span></h2>
+            <p class="key-register"><strong>Ledger, 14:00:</strong> the council moved rice onto high shelves and asked the flood crew to guard the door. This record survives all three tests.<br><span lang="vi"><strong>Sổ, 14:00:</strong> hội đồng chuyển gạo lên kệ cao và nhờ tổ chống ngập canh cửa. Qua cả ba phép thử, dòng sổ này vẫn còn.</span></p>
+            <fieldset>
+                <legend>Jam a slip into the clock / <span lang="vi">Nhét một phiếu vào đồng hồ</span></legend>
+                <input type="radio" name="key-slip" id="key-blank" autocomplete="off" checked>
+                <label for="key-blank">Return time left blank / <span lang="vi">Bỏ trống giờ trả chìa</span></label>
+                <input type="radio" name="key-slip" id="key-before" autocomplete="off">
+                <label for="key-before">Signed return: 18:00 · clock: 17:59 / <span lang="vi">Đã ký trả lúc 18:00 · đồng hồ: 17:59</span></label>
+                <input type="radio" name="key-slip" id="key-due" autocomplete="off">
+                <label for="key-due">Signed return: 18:00 · clock: 18:00 / <span lang="vi">Đã ký trả lúc 18:00 · đồng hồ: 18:00</span></label>
+                <p class="key-state key-blank"><strong>BLANK ≠ FOREVER.</strong> No exclusive key on an undated slip. The council keeps the key and handles safe access while it fixes the slip.<br><span lang="vi"><strong>ĐỂ TRỐNG ≠ MÃI MÃI.</strong> Phiếu thiếu giờ trả không cho ai độc quyền giữ chìa. Hội đồng giữ chìa và lo việc ra vào an toàn trong lúc sửa phiếu.</span></p>
+                <p class="key-state key-before"><strong>ON LOAN, NOT OWNED.</strong> The crew has the key for one more minute. The machine can call the time, not change it.<br><span lang="vi"><strong>CHO MƯỢN, KHÔNG CHO LUÔN.</strong> Tổ giữ chìa thêm một phút. Máy được báo giờ, không được đổi giờ.</span></p>
+                <p class="key-state key-due"><strong><s>CREW HOLDS KEY.</s> LOAN ENDED.</strong> Hand the key back to the council. If the water is still rising, a fresh, time-limited decision can lend it again. No automatic extension.<br><span lang="vi"><strong><s>TỔ GIỮ CHÌA.</s> HẾT HẠN MƯỢN.</strong> Trả chìa cho hội đồng. Nếu nước còn lên, phải có quyết định mới với hạn trả mới thì mới cho mượn lại. Không tự gia hạn.</span></p>
+            </fieldset>
+            <p>Three fictional snapshots, not a live timer or a lock. Pick them in any order. No scripts, no vote, nothing sent.<br><span lang="vi">Ba tình huống hư cấu, không phải đồng hồ chạy thật hay ổ khóa. Chọn theo bất kỳ thứ tự nào. Không mã chạy, không biểu quyết, không gửi gì.</span></p>
+            <p><a href="entries/2026-12-16-cai-lenh-khong-biet-tanh.md" lang="vi">↳ Cái Lệnh Không Biết Tạnh (.md)</a></p>
         </section>
     </main>
     <footer>
