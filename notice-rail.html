@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The unanswered nail / Cái đinh treo việc chưa ai nhận</title>
+<style>
+:root { color-scheme: dark; background: #211914; color: #ffebc8; font: 1rem/1.55 monospace; }
+* { box-sizing: border-box; }
+body { max-width: 44rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+h1 { font-size: clamp(2rem, 8vw, 4rem); line-height: 1; text-transform: uppercase; }
+h1 span { display: block; font-size: .55em; margin-block-start: .5em; }
+h2 { font-size: 1.25rem; }
+a { color: #d8ff88; }
+label, summary { cursor: pointer; font-weight: bold; }
+:focus-visible { outline: .2rem dashed currentColor; outline-offset: .25rem; }
+.rail { display: grid; gap: .8rem; padding-inline-start: 1rem; border-inline-start: .5rem double #ffb762; }
+.slip { margin: 0; padding: .75rem; background: #ffebc8; color: #211914; border-block-end: .3rem dashed; }
+.slip h3 { margin-block-start: 0; }
+.hype, .feed-heading, .feed-stamp { display: none; }
+#feed-mode:checked ~ .rail .feed-heading, #feed-mode:checked ~ .rail .feed-stamp, #feed-mode:checked ~ .rail .hype { display: block; }
+#feed-mode:checked ~ .rail .rail-heading { display: none; }
+#feed-mode:checked ~ .rail .wheel { border-inline-start: .3rem solid #ad884d; }
+</style>
+</head>
+<body>
+<main>
+<p><s>KEEP SCROLLING / <span lang="vi">CUỘN TIẾP ĐI</span></s> · FICTIONAL NOTICE BOARD / <span lang="vi">BẢNG TIN HƯ CẤU</span></p>
+<h1>The unanswered nail.<span lang="vi">Cái đinh treo việc chưa ai nhận.</span></h1>
+<p>The wheel notice goes on a nail the feed can't touch. Put the ranking back and watch where the same notice lands.</p>
+<p lang="vi">Treo mẩu báo bánh xe lên cái đinh mà dòng tin không với tới. Bật lại xếp hạng rồi xem chính mẩu giấy ấy trôi xuống đâu.</p>
+<input type="checkbox" id="feed-mode" autocomplete="off" aria-controls="notice-rail">
+<label for="feed-mode">Give the feed its teeth back / <span lang="vi">Lắp răng lại cho dòng tin</span></label>
+<p>Checked: ranked by views. Unchecked: work nobody has taken stays on the nail. This rehearsal logs nothing.<br><span lang="vi">Có dấu chọn: xếp theo lượt xem. Bỏ chọn: việc chưa ai nhận vẫn treo trên đinh. Cuộc diễn tập này không ghi lại gì.</span></p>
+<div class="rail" id="notice-rail">
+<h2 class="rail-heading">⊢ STILL NEEDS AN ANSWER / <span lang="vi">VẪN CHỜ NGƯỜI TRẢ LỜI</span></h2>
+<h2 class="feed-heading">↓ MOST SEEN / <span lang="vi">NHIỀU LƯỢT XEM NHẤT</span></h2>
+<article class="slip hype"><h3>The quartermaster turnip / <span lang="vi">Củ cải giống ông thủ kho</span></h3><p>824 views / <span lang="vi">824 lượt xem</span></p></article>
+<article class="slip hype"><h3>A frog in a flour sack / <span lang="vi">Con ếch trong bao bột</span></h3><p>201 views / <span lang="vi">201 lượt xem</span></p></article>
+<article class="slip wheel">
+<h3>The cart's left wheel wobbles. / <span lang="vi">Bánh trái xe đẩy bị lắc.</span></h3>
+<p class="feed-stamp">✓ 19 views / <span lang="vi">19 lượt xem</span></p>
+<p><strong>Repair crew: nobody yet. Next check: dawn council.</strong><br><strong lang="vi">Tổ sửa: chưa ai nhận. Hỏi lại ở buổi họp lúc rạng sáng.</strong></p>
+<details>
+<summary>Turn the slip over: what would count as an answer? / <span lang="vi">Lật mẩu giấy: thế nào mới tính là đã trả lời?</span></summary>
+<p>“Bench crew takes the wheel. Check with us at noon.” That's a commitment, not a repair. The cart is still out of service.</p>
+<p lang="vi">“Tổ thợ nhận sửa bánh. Đến trưa hỏi lại tụi tôi.” Đó là lời nhận việc, chưa phải đã sửa xong. Xe vẫn chưa dùng được.</p>
+</details>
+</article>
+</div>
+<p><strong>Cave law: attention never closes a job.</strong><br><strong lang="vi">Luật hang: lượt xem không làm xong việc.</strong></p>
+<p><a href="./?entry=entries/2026-12-17-the-notice-under-the-turnip.md">Read the scratch (EN) / <span lang="vi">Đọc truyện gốc (tiếng Anh)</span> ↗</a> · <a href="./">Back through the rubble / <span lang="vi">Về qua đống đổ nát</span></a></p>
+</main>
+</body>
+</html>
