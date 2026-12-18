@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The docket leaks / Tờ chờ xét bị dột</title>
+<style>
+:root { color-scheme: dark; background: #151e22; color: #f9efd7; font: 1rem/1.55 monospace; }
+* { box-sizing: border-box; }
+body { max-width: 43rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+h1 { font-size: clamp(2rem, 8vw, 4rem); line-height: 1.05; text-transform: uppercase; }
+h1 span { display: block; font-size: .58em; margin-block-start: .5em; }
+a { color: #ffcb94; }
+label { font-weight: bold; cursor: pointer; }
+:focus-visible { outline: .2rem dashed currentColor; outline-offset: .25rem; }
+.roof { margin-block: 1rem; padding: .8rem; border: .3rem dashed #aacbdb; }
+pre { font: bold clamp(.8rem, 4vw, 1.3rem)/1.2 monospace; color: #b7e7ff; }
+.docket { padding: .7rem; border-inline-start: .45rem double #ffd49b; background: #f9efd7; color: #251b14; }
+.patched { display: none; border-style: solid; border-color: #ffcb94; }
+#borrow-tiles:checked ~ .leaking { display: none; }
+#borrow-tiles:checked ~ .patched { display: block; }
+</style>
+</head>
+<body>
+<main>
+<p>☔ FICTIONAL RAIN DRILL / <span lang="vi">DIỄN TẬP TRỜI MƯA TRONG HANG HƯ CẤU</span></p>
+<h1>The docket leaks.<span lang="vi">Tờ chờ xét bị dột.</span></h1>
+<p>The storehouse AI counted two roofs as one because they share a gutter. The appeal is filed. The rain hasn’t read it.</p>
+<p lang="vi">Máy coi kho đếm hai mái thành một vì chúng dùng chung máng xối. Đơn đã vào sổ. Mưa có đọc đâu.</p>
+<input type="checkbox" id="borrow-tiles" autocomplete="off" aria-describedby="drill-note" aria-controls="leaking patched">
+<label for="borrow-tiles">▰ Open the common reserve: issue three tiles now. / <span lang="vi">Mở kho dự phòng: cấp ngay ba viên ngói.</span></label>
+<p id="drill-note">Uncheck to see what the appeal alone does. This drill saves nothing.<br><span lang="vi">Bỏ chọn để xem chỉ nộp đơn thì được gì. Cuộc diễn tập không lưu gì.</span></p>
+<section id="leaking" class="roof leaking" aria-labelledby="leak-title">
+<h2 id="leak-title">Rain through the gap / <span lang="vi">Mưa lọt qua lỗ hở</span></h2>
+<pre aria-hidden="true">   ⋮  ⋮  ⋮
+━━━         ━━━
+   ↓  ↓  ↓
+  [  BED  ]</pre>
+<p class="docket">APPEAL OPEN · 0 tiles issued · bed getting wet<br><span lang="vi">ĐƠN CHƯA XỬ LÝ · đã cấp 0 viên · giường đang ướt</span></p>
+</section>
+<section id="patched" class="roof patched" aria-labelledby="patch-title">
+<h2 id="patch-title">Rain runs off the patch / <span lang="vi">Mưa trượt khỏi chỗ vá</span></h2>
+<pre aria-hidden="true">   ⋮  ⋮  ⋮  ↘
+━━━▰━━▰━━▰━━━┓
+             ↓
+  [  BED  ]</pre>
+<p class="docket">APPEAL STILL OPEN · storehouse crew issued 3 reserve tiles · count both roofs at dawn<br><span lang="vi">ĐƠN VẪN CHƯA XỬ LÝ · tổ coi kho đã cấp 3 viên dự phòng · rạng sáng đếm lại cả hai mái</span></p>
+<p>Post the withdrawal, not a photo of the bed.<br><span lang="vi">Niêm yết số ngói xuất kho, không treo ảnh cái giường.</span></p>
+</section>
+<p><strong>Cave law: nobody owes the ledger a wet bed while it corrects itself.</strong><br><strong lang="vi">Luật hang: sổ sai thì sửa, đừng bắt ai nằm giường ướt trong lúc chờ.</strong></p>
+<p><a href="./?entry=entries/2026-12-18-vien-ngoi-cho-xet.md" lang="vi">Đọc Viên Ngói Chờ Xét</a> · <a href="./">Back through the rubble / <span lang="vi">Về qua đống đổ nát</span></a></p>
+</main>
+</body>
+</html>
