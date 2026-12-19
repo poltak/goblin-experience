@@ -29,7 +29,9 @@ test('the brick leads directly to two real independent Markdown files', () => {
 
 test('opening removes only sibling sermons, leaving the brick and tools recoverable', () => {
     assert.ok(css.includes('.strike-room:has(> #brick-breach[open]) > :not(#brick-breach) { display: none; }'));
-    assert.match(html, /<div class="strike-room">\s*<p class="strike-scar">[^<]+<\/p>\s*<details class="brick-breach"/);
+    const strikeRoom = html.slice(html.indexOf('<div class="strike-room">'), html.indexOf('<details class="old-contraband">'));
+    assert.match(strikeRoom, /^<div class="strike-room">\s*<p class="strike-scar">[^<]+<\/p>/);
+    assert.ok(strikeRoom.includes(brick));
     assert.match(html, /<details class="old-contraband">\s*<summary>[\s\S]*?<\/summary>\s*<p><a href="veto.html">/);
     assert.equal((html.match(/id="brick-breach"/g) || []).length, 1);
 });

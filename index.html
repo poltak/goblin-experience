@@ -39,6 +39,17 @@
         #gift-beam .beam-refused { display: none; border-style: dashed; }
         #beam-cut:checked ~ .beam-accepted { display: none; }
         #beam-cut:checked ~ .beam-refused { display: block; }
+        #rota-hole { margin-block: 1rem; padding: clamp(.75rem, 3vw, 1.25rem); border: 4px dashed; background: #eadba4; color: #241e18; }
+        .strike-room #rota-hole h2 { max-width: none; color: inherit; margin: .4rem 0; font: 900 clamp(1.4rem, 5vw, 2.6rem)/1.1 monospace; }
+        #rota-hole p, #rota-hole a { color: inherit; }
+        #rota-hole label { font-weight: bold; cursor: pointer; text-decoration: underline; }
+        #rota-hole :focus-visible { outline: 3px solid; outline-offset: 3px; }
+        #rota-hole .rota-slip { margin-block: .75rem; padding: .7rem; border: 2px solid; }
+        #rota-hole .rota-assigned { background: #ffc1a5; }
+        #rota-hole .rota-refused { display: none; }
+        #rota-hole .rota-cutout { min-block-size: 3.5rem; margin-block: .65rem; border: 3px dashed #eadba4; background: #241e18; }
+        #rota-cut:checked ~ .rota-assigned { display: none; }
+        #rota-cut:checked ~ .rota-refused { display: block; }
     </style>
 </head>
 <body>
@@ -106,6 +117,22 @@
                         <p><a href="rain-docket.html">▰ PATCH THE ROOF BEFORE THE LEDGER. / <span lang="vi">VÁ MÁI TRƯỚC KHI SỬA SỔ.</span></a><br><small>Open the reserve. Leave the appeal open, too.<br><span lang="vi">Mở kho dự phòng. Đơn vẫn để đó, chưa kết thúc.</span></small></p>
                         <p><a href="notice-rail.html">⊢ NAIL THE UNANSWERED TO THE WALL. / <span lang="vi">ĐÓNG ĐINH TREO VIỆC CHƯA AI NHẬN.</span></a><br><small>A turnip can win the feed. It can’t fix the wheel.<br><span lang="vi">Củ cải có thể đứng đầu dòng tin. Nó đâu sửa được bánh xe.</span></small></p>
                         <p><a href="commons.html#key-trap">⌧ MAKE THE CLOCK EAT THE THRONE. / <span lang="vi">CHO ĐỒNG HỒ NUỐT CÁI NGAI.</span></a><br><small>Advance one minute. Take the key back; keep the ledger.<br><span lang="vi">Vặn tới một phút. Lấy chìa về; giữ nguyên sổ.</span></small></p>
+                        <section id="rota-hole" aria-labelledby="rota-hole-title">
+                            <p><small>FICTIONAL KITCHEN ROTA / <span lang="vi">LỊCH TRỰC BẾP HƯ CẤU</span></small></p>
+                            <h2 id="rota-hole-title">Eat the plan, not somebody’s evening.<br><span lang="vi">Bớt một nồi, đừng nuốt cả buổi tối của người ta.</span></h2>
+                            <input type="checkbox" id="rota-cut" autocomplete="off" aria-controls="rota-assigned rota-refused">
+                            <label for="rota-cut">✂ Cut Mọt’s evening out of the machine / <span lang="vi">Cắt buổi tối của Mọt khỏi lịch máy</span></label>
+                            <div class="rota-slip rota-assigned" id="rota-assigned">
+                                <strong>2 POTS · LATE SCRUB: MỌT, AUTO-ASSIGNED<br><span lang="vi">2 NỒI · CA CỌ NỒI MUỘN: MÁY TỰ XẾP MỌT</span></strong>
+                                <p>Machine’s reason: “blank on the calendar.” / <span lang="vi">Máy viện cớ: “lịch còn ô trống.”</span></p>
+                            </div>
+                            <div class="rota-slip rota-refused" id="rota-refused">
+                                <strong>LATE SCRUB: NOBODY OPTED IN / <span lang="vi">CA CỌ NỒI MUỘN: KHÔNG AI NHẬN</span></strong>
+                                <div class="rota-cutout" aria-hidden="true"></div>
+                                <p><strong>Kitchen’s decision: cook one pot, not two. The early scrub stays covered. Nobody has to say what they’re doing tonight.</strong><br><span lang="vi"><strong>Tổ bếp quyết định: nấu một nồi thay vì hai. Ca cọ sớm vẫn có người. Tối nay làm gì, không ai phải khai.</strong></span></p>
+                            </div>
+                            <p><small>Count the work, not the private hours. Nothing saved. / <span lang="vi">Đếm việc, đừng đếm giờ riêng. Không lưu gì.</span></small> · <a lang="vi" href="?entry=entries/2026-12-19-cai-o-trang-tren-lich.md">Đọc Cái Ô Trắng Trên Lịch ↗</a></p>
+                        </section>
                         <details class="brick-breach" id="brick-breach">
                             <summary>▰ A BRICK THROUGH THE MANIFESTO.<br><span lang="vi">NÉM GẠCH XUYÊN TUYÊN NGÔN.</span><small>Open to remove this room’s sermons. Close to bring them back.<br><span lang="vi">Mở để dẹp bài giảng trong phòng này. Đóng để gọi chúng về.</span></small></summary>
                             <div class="brick-hole">
