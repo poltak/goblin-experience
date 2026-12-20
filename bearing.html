@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One bearing. Two green ticks. / Một vòng bi. Hai dấu duyệt.</title>
+<style>
+:root { color-scheme: dark; background: #17140e; color: #fff0d1; font: 1rem/1.55 monospace; }
+* { box-sizing: border-box; }
+body { max-width: 44rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+h1 { font-size: clamp(2rem, 8vw, 4rem); line-height: 1; text-transform: uppercase; }
+h1 span { display: block; font-size: .56em; margin-block-start: .6em; }
+a, .stamp { color: #bdff9e; }
+summary, label { cursor: pointer; font-weight: bold; }
+:focus-visible { outline: .2rem dashed #ffba70; outline-offset: .25rem; }
+.stamp { border: .2rem double currentColor; padding: .6rem; }
+details { border: .3rem dashed #ffba70; padding: .8rem; }
+fieldset { min-inline-size: 0; margin-block: 1rem; padding: .8rem; }
+label { display: inline-block; margin-block: .35rem; }
+.shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; margin-block-start: 1rem; text-align: center; }
+.shelf > * { padding: .45rem .2rem; }
+.bin { border-bottom: .3rem solid #ffba70; }
+.bearing { grid-row: 2; grid-column: 1; justify-self: center; border: .4rem double currentColor; border-radius: 50%; width: 2.4rem; height: 2.4rem; background: #655542; }
+#mill:checked ~ .shelf .bearing { grid-column: 2; }
+.mill-cost, #mill:checked ~ .well-cost { display: none; }
+#mill:checked ~ .mill-cost { display: block; }
+.cost { border-inline-start: .4rem solid #ffba70; padding-inline-start: .7rem; }
+</style>
+</head>
+<body>
+<main>
+<p>FICTIONAL PARTS SHELF / <span lang="vi">KỆ PHỤ TÙNG HƯ CẤU</span></p>
+<h1>One bearing.<br>Two green ticks.<span lang="vi">Một vòng bi.<br>Hai dấu duyệt.</span></h1>
+<p class="stamp">✓ WELL REPAIR APPROVED &nbsp; ✓ MILL REPAIR APPROVED<br><span lang="vi">✓ ĐÃ DUYỆT SỬA GIẾNG &nbsp; ✓ ĐÃ DUYỆT SỬA CỐI XAY</span></p>
+<details>
+<summary>⊙ Lift the tin. Read what’s underneath. / <span lang="vi">Nhấc hộp thiếc. Đọc mẩu giấy bên dưới.</span></summary>
+<p>Oil-stained note: <strong>One on the shelf. One already promised to the well. None spare.</strong><br><span lang="vi">Mẩu giấy dính dầu: <strong>Trên kệ có một. Đã dành cho giếng. Không còn cái nào dư.</strong></span></p>
+<fieldset aria-describedby="bearing-note">
+<legend>Slide the only bearing / <span lang="vi">Đẩy chiếc vòng bi duy nhất</span></legend>
+<input type="radio" name="bearing" id="well" checked>
+<label for="well">Keep the promise / <span lang="vi">Giữ lời hẹn với tổ giếng</span></label><br>
+<input type="radio" name="bearing" id="mill">
+<label for="mill">Rehearse diverting it / <span lang="vi">Thử chuyển sang cối xay</span></label>
+<div class="shelf" aria-hidden="true">
+<strong class="bin">WELL<br>GIẾNG</strong><strong class="bin">MILL<br>CỐI XAY</strong>
+<span class="bearing"></span>
+</div>
+<p class="cost well-cost"><strong>Well keeps its part. Mill waits for another bearing.</strong><br><strong lang="vi">Giếng giữ phần đã hẹn. Cối xay chờ vòng bi khác.</strong></p>
+<p class="cost mill-cost"><strong>Mill gets the part. Well repair slips.</strong> The well crew hasn’t agreed to that. Another tick can’t speak for them.<br><span lang="vi"><strong>Cối xay có phụ tùng. Việc sửa giếng bị lùi.</strong> Tổ giếng chưa đồng ý. Thêm một dấu duyệt cũng không nói thay họ được.</span></p>
+</fieldset>
+<p id="bearing-note">A rehearsal, not a decision. No vote, no submission, no site storage.<br><span lang="vi">Chỉ diễn tập, không quyết định gì. Không bỏ phiếu, không gửi, trang không lưu gì.</span></p>
+</details>
+<p><strong>Cave law: count the promises before you call anything spare.</strong><br><strong lang="vi">Luật hang: đếm cả phần đã hẹn rồi hẵng gọi thứ gì là đồ dư.</strong></p>
+<p><a href="?entry=entries/2026-12-20-the-spare-was-already-spoken-for.md">The Spare Was Already Spoken For · EN / <span lang="vi">bài tiếng Anh</span></a><br><a href="./">Back through the rubble / <span lang="vi">Về qua đống đổ nát</span></a></p>
+</main>
+</body>
+</html>
