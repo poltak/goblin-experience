@@ -248,6 +248,15 @@ body:has(#bootleg-switch:checked) .container *::after { color: #111 !important; 
 .tour-strike[open] > summary { border-bottom: 3px dashed #ffad66; text-decoration: line-through; }
 .strike-room { padding: clamp(1rem, 4vw, 2rem); border-left: 9px solid #ffad66; }
 .strike-room .strike-scar { font-size: .75rem; letter-spacing: .12em; color: #ffad66; }
+.mill-carbon { margin-block: 1rem; border-inline-start: .45rem solid #ffe5b7; }
+.mill-carbon > summary { background: #ffe5b7; color: #251c16; cursor: pointer; padding: .85rem; }
+.mill-carbon > summary:focus-visible { outline: 3px dashed #b7ffce; outline-offset: 4px; }
+.mill-verdict { display: block; font-size: clamp(1.2rem, 4vw, 2rem); }
+.mill-carbon[open] .mill-verdict { text-decoration: line-through .15em #a12624; }
+.mill-margins { background: #2e1d23; color: #ffe5b7; padding: clamp(.75rem, 3vw, 1.5rem); }
+.mill-margins dt { font-weight: bold; }
+.mill-margins dd { margin: 0 0 .75rem; }
+.mill-margins .mill-wall { letter-spacing: .12em; color: #ffad66; }
 .strike-room h2 { animation: none; color: #f3e4ca; font-size: clamp(2rem, 8vw, 4.5rem); line-height: 1.05; max-width: 12ch; border-bottom: 8px double #ffad66; padding-bottom: 1rem; }
 /* The strike is the entrance now, not a bonus plaque behind the tour. */
 .tour-strike[open] .strike-room nav a { border-radius: 0; clip-path: polygon(0 4%, 96% 0, 100% 89%, 3% 100%); padding: 1.5rem; background: #202319; }
