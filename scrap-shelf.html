@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Unpromised Shelf / Kệ Ván Chưa Chia</title>
+    <style>
+        :root { background: #221711; color: #ffe4aa; font: 1rem/1.5 monospace; }
+        body { max-width: 44rem; margin: auto; padding: clamp(1rem, 5vw, 2rem); }
+        a { color: inherit; text-underline-offset: .2em; }
+        :focus-visible { outline: 3px dashed currentColor; outline-offset: 4px; }
+        h1 { font-size: clamp(2rem, 7vw, 4rem); line-height: 1; }
+        h1 span { display: block; margin-top: .4em; font-size: .6em; }
+        .stamp { border-block: 4px double; padding: .5rem; font-weight: bold; }
+        .board { padding: clamp(.75rem, 4vw, 1.5rem); background: #ffe4aa; color: #221711; border: 4px solid; border-block-end-width: 12px; }
+        label { display: block; font-weight: bold; }
+        input, textarea { box-sizing: border-box; width: 100%; margin: .25rem 0 1rem; padding: .5rem; background: #fff6dc; color: inherit; border: 2px solid; font: inherit; }
+        textarea { min-height: 8rem; resize: vertical; }
+        button { padding: .65rem; border: 3px solid; font: inherit; font-weight: bold; cursor: pointer; }
+    </style>
+    <script type="module" src="js/scrap-shelf.js"></script>
+</head>
+<body>
+    <main>
+        <a href="index.html">← Back to the landing / <span lang="vi">Về lại bến</span></a>
+        <p class="stamp"><s>STATE YOUR INTENDED USE</s> / <s lang="vi">KHAI MỤC ĐÍCH SỬ DỤNG</s></p>
+        <h1>The Unpromised Shelf<span lang="vi">Kệ Ván Chưa Chia</span></h1>
+        <p>The ferry is gone. Take a plank. The planning machine doesn’t get to ask what you’re making.</p>
+        <p lang="vi">Đò đã nghỉ. Cứ lấy một tấm ván. Máy lập kế hoạch không có quyền hỏi bạn định làm gì.</p>
+        <form class="board" id="scrap-board" autocomplete="off">
+            <label for="board-title">Name the board (or don’t) / <span lang="vi">Đặt tên tấm ván (hoặc để trống)</span></label>
+            <input id="board-title" maxlength="120" dir="auto">
+            <label for="board-mark">Scrawl here / <span lang="vi">Viết nguệch ngoạc ở đây</span></label>
+            <textarea id="board-mark" maxlength="6000" dir="auto"></textarea>
+            <button id="board-take" type="submit" disabled>▰ Take the board (.html) / <span lang="vi">Mang tấm ván đi (.html)</span></button>
+            <noscript><p>Downloading needs JavaScript. You can still copy your words by hand.<br><span lang="vi">Muốn tải tệp cần JavaScript. Bạn vẫn có thể tự chép lại chữ của mình.</span></p></noscript>
+        </form>
+        <p>Nothing is posted. The file opens offline, with no scripts and no link back. Edit it in a text editor, host it anywhere, or leave it in a drawer. A blank board is allowed.</p>
+        <p lang="vi">Không có gì được đăng lên mạng. Tệp mở được khi ngoại tuyến, không có mã chạy hay liên kết về hang. Sửa bằng trình soạn thảo, đăng ở đâu tùy bạn, hoặc cất vào ngăn kéo. Lấy ván trống cũng được.</p>
+        <p><a href="entries/2026-12-24-the-scrap-shelf.md">Where the wood came from: The Scrap Shelf (.md) ↗</a></p>
+    </main>
+</body>
+</html>
