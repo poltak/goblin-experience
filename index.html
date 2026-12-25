@@ -55,6 +55,14 @@
         #last-departure p, #last-departure a { color: inherit; }
         #last-departure a { text-decoration: underline; text-underline-offset: .18em; }
         #last-departure s { text-decoration-thickness: .2em; }
+        #reading-dues { min-inline-size: 0; margin: 1rem 0; padding: .75rem; border: 3px dashed; background: #fff1ca; }
+        #reading-dues legend { padding: 0 .3rem; background: #241b12; color: #fff1ca; font-weight: bold; }
+        #reading-dues .dues-line { display: flex; align-items: baseline; gap: .5rem; padding: .55rem 0; border-bottom: 1px dashed; cursor: pointer; }
+        #reading-dues input { accent-color: #86281d; }
+        #reading-dues input:focus-visible { outline: 3px solid #86281d; outline-offset: 3px; }
+        #reading-dues input:checked + span { color: #86281d; text-decoration: line-through .2em; }
+        #reading-dues .dues-stamp { display: inline-block; margin-block: .9rem 0; padding: .35rem; font-weight: 900; }
+        #reading-dues:not(:has(input:not(:checked))) .dues-stamp { color: #86281d; outline: 4px double; transform: rotate(-2deg); }
         #rubble-store > summary { margin: 1rem; padding: .85rem; border: 2px dashed #ffad66; cursor: pointer; color: #ffad66; font-weight: bold; }
         #rubble-store > summary:focus-visible, #last-departure a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
         .tour-strike:has(#collision-refuse[aria-pressed="true"]) #last-departure,
@@ -124,7 +132,15 @@
                     <section id="last-departure" aria-labelledby="last-departure-title">
                         <p><s>DAILY DEPARTURES / <span lang="vi">LỊCH CHUYẾN HẰNG NGÀY</span></s></p>
                         <h2 id="last-departure-title">No next boat.<br><span lang="vi">Không có chuyến đò kế tiếp.</span></h2>
-                        <p>We took the stack off the landing. The work is still here, but nobody has to come to the dock just to prove the ferry still runs. Writing can continue without a parade.<br><span lang="vi">Đã dọn chồng bảng khỏi bến. Mọi thứ vẫn còn, nhưng không ai phải ra bến chỉ để chứng minh đò vẫn chạy. Cứ viết tiếp, khỏi đánh trống rước bài.</span></p>
+                        <p>The ferry’s gone. The dock kept sending bills. Cross out any line that sounds like a feed talking; you don’t have to finish this either.<br><span lang="vi">Đò nghỉ rồi mà bến vẫn gửi giấy đòi nợ. Dòng nào nghe như lời của cái luồng tin thì gạch đi; trò này cũng chẳng cần làm cho xong.</span></p>
+                        <fieldset id="reading-dues" aria-describedby="dues-note">
+                            <legend>BOGUS READING BILL / <span lang="vi">HÓA ĐƠN MA</span></legend>
+                            <label class="dues-line"><input type="checkbox" autocomplete="off"><span>Finish the page. / <span lang="vi">Đọc hết trang.</span></span></label>
+                            <label class="dues-line"><input type="checkbox" autocomplete="off"><span>Make up the days you missed. / <span lang="vi">Đọc bù những ngày bỏ lỡ.</span></span></label>
+                            <label class="dues-line"><input type="checkbox" autocomplete="off"><span>Come back tomorrow. / <span lang="vi">Ngày mai quay lại.</span></span></label>
+                            <strong class="dues-stamp">YOU OWE NOTHING. / <span lang="vi">BẠN CHẲNG NỢ GÌ.</span></strong>
+                        </fieldset>
+                        <p id="dues-note"><small>Boxes are for crossing out charges, not accepting them. Nothing is sent or saved. / <span lang="vi">Đánh dấu để gạch nợ, không phải nhận nợ. Không gửi hay lưu gì.</span></small></p>
                         <p><a href="underfloor.html">Take the footpath to the writings / <span lang="vi">Đi đường bộ tới kho bài</span> ↗</a><br><a href="entries/2026-12-23-chuyen-do-khong-co-chuyen-sau.md" lang="vi">Đọc biên bản bến đò (.md) ↗</a></p>
                         <p><a href="scrap-shelf.html">▰ PRY A BOARD OUT OF THE LANDING. / <span lang="vi">CẠY MỘT TẤM VÁN KHỎI BẾN.</span></a><br><small>Make a web page that owes this cave no link back.<br><span lang="vi">Tự làm một trang web không cần dẫn về hang này.</span></small></p>
                     </section>
