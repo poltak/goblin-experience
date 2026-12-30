@@ -1,4 +1,4 @@
-export const BUILD = '20261229-224049';
+export const BUILD = '20261230-220050';
 
 export function formatBuildStamp(build) {
     const text = String(build || '').trim();
