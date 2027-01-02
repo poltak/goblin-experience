@@ -18,7 +18,13 @@
         details { margin-top: 1rem; }
         summary { cursor: pointer; padding: 1rem; border: 2px dashed #efe4cb; font-weight: bold; }
         summary:focus-visible { outline: .2rem solid #f9a46f; outline-offset: .25rem; }
-        .quiet { margin-top: 22vh; }
+        .cage { position: relative; height: 7rem; margin: 1rem auto; width: 12rem; max-width: 100%; color: #201b18; background: #efe4cb; overflow: hidden; }
+        .cage::before { content: ''; position: absolute; inset: .5rem; background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 7px, currentColor 7px 14px, transparent 14px 17px); }
+        .cage b { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #efe4cb; padding: .2rem; font-size: 1.3rem; }
+        details[open] .cage { height: 12rem; background: transparent; color: #efe4cb; }
+        details[open] .cage::before { inset: 3rem 35% 0; border-inline: 4px solid; background: repeating-linear-gradient(0deg, currentColor 0 4px, transparent 4px 17px); }
+        details[open] .cage b { top: 1.4rem; background: transparent; }
+        .quiet { margin-top: 10vh; }
         .quiet h2 { font-size: clamp(1.6rem, 6vw, 3rem); line-height: 1.1; }
         .quiet p { max-width: 36ch; }
         @supports selector(main:has(details[open])) {
@@ -41,12 +47,16 @@
                 <dt>Value recovered / <span lang="vi">Giá trị thu hồi</span></dt>
                 <dd><s>One more minute, if we make the form longer / <span lang="vi">Thêm một phút nữa, nếu kéo dài biểu mẫu</span></s></dd>
             </dl>
+            <div class="cage" aria-hidden="true"><b>ᕕ(ಠ‿ಠ)ᕗ</b></div>
+            <p class="stamp">SKU: ONE CAPTIVE AUDIENCE / <span lang="vi">MÃ HÀNG: MỘT KHÁN GIẢ BỊ NHỐT</span></p>
             <p>This is a fake receipt, not a reading of your visit. There is no form to fill in. You can leave now.<br><span lang="vi">Đây là biên lai giả, không phải bản ghi lượt ghé của bạn. Không có biểu mẫu nào phải điền. Bạn có thể rời đi ngay.</span></p>
         </div>
         <details>
             <summary><span class="tear">✂ Tear off the receipt / <span lang="vi">Xé bỏ biên lai</span></span><span class="restore">↶ Put the receipt back / <span lang="vi">Đặt biên lai lại chỗ cũ</span></span><span class="fallback">Lift the flap / <span lang="vi">Nhấc nắp lên</span></span></summary>
+            <div class="cage" aria-hidden="true"><b>ᕕ(ಠ‿ಠ)ᕗ</b></div>
             <div class="quiet">
-                <h2>You can go mid-sentence.<br><span lang="vi">Bạn có thể đi khi câu còn dang dở.</span></h2>
+                <h2>The little bastard made a ladder out of the barcode.<br><span lang="vi">Thằng quỷ con lấy mã vạch bắc thang chuồn mất rồi.</span></h2>
+                <p>We were just about to ask it to rate its exp—<br><span lang="vi">Tụi tôi vừa định nhờ nó đánh giá trải ngh—</span></p>
                 <p>No next link. Nothing to finish. Use Back or close the tab.</p>
                 <p lang="vi">Không có liên kết tiếp theo. Không cần làm cho xong. Bấm Quay lại hoặc đóng thẻ.</p>
             </div>
